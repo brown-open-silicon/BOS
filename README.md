@@ -8,13 +8,13 @@ a Brown student who's never written a line of TypeScript, or someone from the wi
 open-silicon community who just wants to fix a typo — **you're welcome here.** Pull
 requests of every size are appreciated.
 
-[![live site](https://img.shields.io/badge/live-bos--amber.vercel.app-C00404)](https://bos-amber.vercel.app)
+[![live site](https://img.shields.io/badge/live-brownopensilicon.org-C00404)](https://brownopensilicon.org/)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/brubru6707/BOS/pulls)
-[![good first issues](https://img.shields.io/github/issues/brubru6707/BOS/good%20first%20issue?label=good%20first%20issues)](https://github.com/brubru6707/BOS/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/brown-open-silicon/BOS/pulls)
+[![good first issues](https://img.shields.io/github/issues/brown-open-silicon/BOS/good%20first%20issue?label=good%20first%20issues)](https://github.com/brown-open-silicon/BOS/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-🌐 **[bos-amber.vercel.app](https://bos-amber.vercel.app)** — the live site
-🔗 [brubru6707/BOS](https://github.com/brubru6707/BOS) — the source
+🌐 **[brownopensilicon.org](https://brownopensilicon.org/)** — the live site
+🔗 [brown-open-silicon/BOS](https://github.com/brown-open-silicon/BOS) — the source
 
 ---
 
@@ -36,7 +36,7 @@ Everything we do comes back to four ideas:
 You'll need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
-git clone https://github.com/brubru6707/BOS.git
+git clone https://github.com/brown-open-silicon/BOS.git
 cd BOS
 npm install
 cp .env.example .env.local   # optional — see "Environment variables" below
@@ -174,7 +174,7 @@ Some ways to help, roughly easiest first:
 - improve mobile layout on a page that feels cramped
 - add `alt` text, focus states, or other accessibility fixes
 - add a project or write up a past one
-- take on something from the [issues](https://github.com/brubru6707/BOS/issues)
+- take on something from the [issues](https://github.com/brown-open-silicon/BOS/issues)
 
 **Not sure where to start, or not sure your idea fits?** Open an issue and ask. Questions
 are contributions too — if something about this README or the codebase confused you, that's
@@ -206,5 +206,5 @@ swap those out rather than shipping them as your own.
 ## Contact
 
 - **Email:** [wilson_vo@brown.edu](mailto:wilson_vo@brown.edu)
-- **Issues & discussion:** [github.com/brubru6707/BOS/issues](https://github.com/brubru6707/BOS/issues)
-- **Team:** [the current officers and advisors](https://github.com/brubru6707/BOS) — or see `/team` on the live site
+- **Issues & discussion:** [github.com/brown-open-silicon/BOS/issues](https://github.com/brown-open-silicon/BOS/issues)
+- **Team:** [the current officers and advisors](https://github.com/brown-open-silicon/BOS) — or see `/team` on the live site

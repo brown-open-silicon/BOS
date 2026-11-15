@@ -78,7 +78,7 @@ export default function Footer() {
                 <Mail size={24} />
               </a>
               <a
-                href="https://github.com/brubru6707/BOS"
+                href="https://github.com/brown-open-silicon/BOS"
                 className="text-ink/70 hover:text-brown-red transition-colors"
                 aria-label="GitHub"
               >
