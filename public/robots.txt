@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bos-amber.vercel.app/sitemap.xml
+Sitemap: https://brownopensilicon.org/sitemap.xml

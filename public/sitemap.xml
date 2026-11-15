@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bos-amber.vercel.app/</loc>
+    <loc>https://brownopensilicon.org/</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bos-amber.vercel.app/bloc</loc>
+    <loc>https://brownopensilicon.org/bloc</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bos-amber.vercel.app/bloc-cube</loc>
+    <loc>https://brownopensilicon.org/bloc-cube</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bos-amber.vercel.app/hidden-chip</loc>
+    <loc>https://brownopensilicon.org/hidden-chip</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bos-amber.vercel.app/magic-square</loc>
+    <loc>https://brownopensilicon.org/magic-square</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bos-amber.vercel.app/projects</loc>
+    <loc>https://brownopensilicon.org/projects</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bos-amber.vercel.app/team</loc>
+    <loc>https://brownopensilicon.org/team</loc>
     <lastmod>2024-04-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
