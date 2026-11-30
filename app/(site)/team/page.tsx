@@ -3,8 +3,8 @@ import TeamRoster from "@/components/TeamRoster";
 import { currentYear } from "@/src/data/years";
 
 export const metadata: Metadata = {
-  title: `Team ${currentYear.label} | Brown Open Silicon`,
-  description: `The ${currentYear.label} officers, founding members and faculty advisor of Brown Open Silicon.`,
+  title: `team ${currentYear.label} | brown open silicon`,
+  description: `the ${currentYear.label} officers, founding members and faculty advisor of brown open silicon`,
 };
 
 export default function TeamPage() {

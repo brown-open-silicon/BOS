@@ -21,7 +21,7 @@ function easternNow() {
 function status(): string {
   const { day, minutes } = easternNow();
   const start = 16 * 60;
-  if (day === 0 && minutes >= start && minutes < start + 60) return "happening now in ERC 125";
+  if (day === 0 && minutes >= start && minutes < start + 60) return "happening now in erc 125";
 
   let mins = (7 - day) % 7 * 24 * 60 + (start - minutes);
   if (mins <= 0) mins += 7 * 24 * 60;
@@ -45,7 +45,7 @@ export default function NextMeeting() {
   return (
     <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 border border-ink/20 bg-white px-4 py-3 font-mono text-[13px]">
       <span className="h-2 w-2 bg-brown-red" aria-hidden="true" />
-      <span>next general meeting · Sunday 4pm · ERC 125</span>
+      <span>next general meeting · sunday 4pm · erc 125</span>
       {text && <span className="text-brown-red">{text}</span>}
     </div>
   );

@@ -8,8 +8,8 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Brown Open Silicon | BOS",
-  description: "Designing open chips, together. A student-run club at Brown University focused on open-source chip design.",
+  title: "brown open silicon | bos",
+  description: "designing open chips, together · a student-run chip design club at brown university",
   keywords: ["Brown University", "Open Silicon", "Chip Design", "VLSI", "Open Source", "BOS"],
   icons: {
     icon: "/favicon.ico",
