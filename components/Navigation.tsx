@@ -24,7 +24,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <span className="font-serif text-xl font-semibold text-ink">Brown Open Silicon</span>
+            <span className="font-serif text-xl font-semibold text-ink">brown open silicon</span>
           </Link>
 
           {/* Desktop Navigation */}

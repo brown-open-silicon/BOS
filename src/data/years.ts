@@ -52,7 +52,7 @@ const MEHDI: Member = {
   role: "faculty advisor",
   title: "assistant professor in ece",
   credentials: "ieee sscs tc-ose chair",
-  description: "leading expert in open-source chip design and vlsi education.",
+  description: "leading expert in open-source chip design and vlsi education",
   group: "faculty",
   image: "/mehdi.png",
 };
@@ -62,7 +62,7 @@ const XINTING: Member = {
   role: "founding member",
   title: "1st year phd student",
   credentials: "research focus: ai for chip design",
-  description: "pioneering machine learning applications in vlsi layout automation.",
+  description: "pioneering machine learning applications in vlsi layout automation",
   group: "founding",
   image: "/xinting.png",
 };
@@ -72,7 +72,7 @@ const WILSON: Member = {
   role: "founding member",
   title: "4th year undergraduate",
   credentials: "focus: open-source vlsi tools",
-  description: "leading student initiatives in open chip design and community building.",
+  description: "leading student initiatives in open chip design and community building",
   group: "founding",
   image: "/wilson.png",
 };
@@ -83,12 +83,13 @@ const XINTING_2026: Member = { ...XINTING, title: "2nd year phd student" };
 
 const WILSON_2026: Member = { ...WILSON, title: "brown '26 alum" };
 
-// titles come from the oct 18, 2026 general meeting slides.
+// titles come from the oct 18, 2026 general meeting slides; project leads from the nov 8 and nov 14 slides
 const OFFICERS_2026_2027: Member[] = [
   {
     name: "Emily Zhang",
     role: "officer",
     title: "2nd year ee undergraduate",
+    credentials: "pvt sensor co-lead",
     group: "officer",
     image: "/emily.png",
     linkedin: "https://www.linkedin.com/in/emzhly/",
@@ -98,6 +99,7 @@ const OFFICERS_2026_2027: Member[] = [
     name: "Samuel Song",
     role: "officer",
     title: "2nd year ee undergraduate",
+    credentials: "software and model lead",
     group: "officer",
     image: "/samuel.png",
     linkedin: "https://www.linkedin.com/in/samuelsong581/",
@@ -108,6 +110,7 @@ const OFFICERS_2026_2027: Member[] = [
     name: "Exiquio Salinas",
     role: "officer",
     title: "3rd year ee undergraduate",
+    credentials: "sram lead",
     group: "officer",
     image: "/exiquio.png",
     linkedin: "https://www.linkedin.com/in/exiquio-salinas-3b6148279/",
@@ -117,7 +120,7 @@ const OFFICERS_2026_2027: Member[] = [
     name: "Bruno Rodriguez-Mendez",
     role: "officer",
     title: "2nd year ce undergraduate",
-    credentials: "chipathon 2026 team lead",
+    credentials: "accelerator compute lead · chipathon 2026 team lead",
     group: "officer",
     image: "/bruno.png",
     linkedin: "https://www.linkedin.com/in/bruno-rodriguez-mendez-18723725b/",
@@ -126,71 +129,93 @@ const OFFICERS_2026_2027: Member[] = [
     name: "Luc Bastien",
     role: "officer",
     title: "2nd year ee undergraduate",
+    credentials: "pvt sensor co-lead",
     group: "officer",
   },
 ];
 
 const MEETINGS_2026_2027: Meeting[] = [
   {
-    title: "First General Body Meeting",
-    date: "October 18, 2026",
-    description: "Meet the team, the chip design process, and this year's on-chip monitor and 8-bit accelerator projects",
+    title: "first general body meeting",
+    date: "october 18, 2026",
+    description: "meet the team, how a chip gets made, and this year's projects",
     pdf: "/meetings/BOS General Meeting October 18, 2026.pdf",
     slug: "bos-general-meeting-oct-18-2026",
+  },
+  {
+    title: "general meeting",
+    date: "october 25, 2026",
+    description: "cadence partnership, the on-chip monitor, the accelerator spec, and code-a-chip",
+    pdf: "/meetings/BOS General Meeting October 25, 2026.pdf",
+    slug: "bos-general-meeting-oct-25-2026",
+  },
+  {
+    title: "general meeting",
+    date: "november 8, 2026",
+    description: "pick a team: pvt sensors, sram, compute core, or software and model",
+    pdf: "/meetings/BOS General Meeting November 8, 2026.pdf",
+    slug: "bos-general-meeting-nov-8-2026",
+  },
+  {
+    title: "general meeting",
+    date: "november 15, 2026",
+    description: "teams form up, website on github, and ucs registration",
+    pdf: "/meetings/BOS General Meeting November 15, 2026.pdf",
+    slug: "bos-general-meeting-nov-15-2026",
   },
 ];
 
 const MEETINGS_2025_2026: Meeting[] = [
   {
-    title: "BOS Info Session",
-    date: "December 13, 2025",
-    description: "Information session introducing BOS and chip design opportunities",
+    title: "bos info session",
+    date: "december 13, 2025",
+    description: "information session introducing bos and chip design opportunities",
     pdf: "/meetings/BOS Dec 13, 2025 Info Session.pdf",
     slug: "bos-info-session-dec-13-2025",
   },
   {
-    title: "BOS Kickoff Meeting",
-    date: "February 7, 2026",
-    description: "Kickoff meeting for the semester's activities and projects",
+    title: "bos kickoff meeting",
+    date: "february 7, 2026",
+    description: "kickoff meeting for the semester's activities and projects",
     pdf: "/meetings/BOS February 7th, 2026 Kickoff Meeting.pdf",
     slug: "bos-kickoff-meeting-feb-7-2026",
   },
   {
-    title: "BOS Meeting",
-    date: "February 27, 2026",
-    description: "Regular BOS meeting with project updates and discussions",
+    title: "bos meeting",
+    date: "february 27, 2026",
+    description: "regular bos meeting with project updates and discussions",
     pdf: "/meetings/BOS February 27th, 2026 Meeting.pdf",
     slug: "bos-meeting-feb-27-2026",
   },
   {
-    title: "BOS Meeting",
-    date: "March 6, 2026",
-    description: "Regular BOS meeting with project updates and discussions",
+    title: "bos meeting",
+    date: "march 6, 2026",
+    description: "regular bos meeting with project updates and discussions",
     pdf: "/meetings/BOS February March 6th, 2026.pdf",
     slug: "bos-meeting-mar-6-2026",
   },
   {
-    title: "Brown Open Silicon Meeting",
-    date: "March 14, 2026",
-    description: "Brown Open Silicon meeting covering open-source chip design",
+    title: "brown open silicon meeting",
+    date: "march 14, 2026",
+    description: "brown open silicon meeting covering open-source chip design",
     pdf: "/meetings/Brown Open Silicon March 14, 2026.pdf",
     slug: "brown-open-silicon-mar-14-2026",
   },
 ];
 
-/** newest year first. */
+/** newest year first */
 export const academicYears: AcademicYear[] = [
   {
     slug: "2026-2027",
     label: "2026-2027",
-    blurb: "student-run, faculty-mentored. building the future of open silicon together.",
+    blurb: "student-run, faculty-mentored, building open silicon together",
     members: [MEHDI, XINTING_2026, WILSON_2026, ...OFFICERS_2026_2027],
     meetings: MEETINGS_2026_2027,
   },
   {
     slug: "2025-2026",
     label: "2025-2026",
-    blurb: "the founding year — where brown open silicon got started.",
+    blurb: "the founding year, where brown open silicon got started",
     members: [MEHDI, XINTING, WILSON],
     meetings: MEETINGS_2025_2026,
   },

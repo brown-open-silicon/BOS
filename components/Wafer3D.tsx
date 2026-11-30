@@ -1,6 +1,6 @@
 // a silicon wafer built from css 3d transforms. the red dies are bos projects.
 const GRID = 14;
-const PROJECT_DIES = new Set([46, 103, 150]);
+const PROJECT_DIES = new Set([46, 89, 103, 150]);
 
 const dies = Array.from({ length: GRID * GRID }, (_, i) => i);
 const edge = Array.from({ length: 8 }, (_, i) => i);
@@ -11,7 +11,7 @@ export default function Wafer3D({ size = 480 }: { size?: number }) {
   return (
     <div
       role="img"
-      aria-label="spinning 3d silicon wafer with three highlighted bos project dies"
+      aria-label="spinning 3d silicon wafer with four highlighted bos project dies"
       className="relative"
       style={{ width: size, height: size, perspective: 1400 }}
     >
