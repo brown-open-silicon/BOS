@@ -87,7 +87,7 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
 
           {archived && (
             <p className="mt-6 text-ink/50 text-sm">
-              you&apos;re viewing the {year.label} archive.{" "}
+              you&apos;re viewing the {year.label} archive ·{" "}
               <Link href="/team" className="text-brown-red hover:underline">
                 see the current team →
               </Link>
@@ -201,7 +201,7 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
         <section className="py-20 bg-paper border-t border-ink/15">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold text-ink mb-2">{year.label} meetings</h2>
-            <p className="text-ink/60 mb-8">slides from every meeting this year.</p>
+            <p className="text-ink/60 mb-8">slides from every meeting this year</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {year.meetings.map((meeting) => (
@@ -226,7 +226,7 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-ink mb-4">want to join our team?</h2>
           <p className="text-lg text-ink/70 mb-8">
-            we&apos;re always looking for passionate students interested in chip design and open-source hardware.
+            no experience needed, just curiosity about chips
           </p>
           <a
             href="/projects"

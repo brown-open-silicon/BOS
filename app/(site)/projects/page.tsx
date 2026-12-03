@@ -40,41 +40,80 @@ type Project = {
   status: string;
   highlights: string[];
   link?: string;
+  lead?: string;
 };
 
-// from the oct 18, 2026 general meeting slides.
+const ORG = "https://github.com/brown-open-silicon";
+
+// from the nov 8 and nov 14, 2026 general meeting slides and the org repos
 const currentProjects: Project[] = [
   {
-    title: "on-chip monitor",
-    category: "introductory project",
-    description: "a one-year project building on-chip sensors that measure temperature, circuit timing and variation, and transistor aging.",
-    tech: ["analog design", "sensing", "tapeout"],
+    title: "ternary ai accelerator",
+    category: "flagship · 3 years",
+    description: "a neural-network chip whose weights are only -1, 0 or +1, so it adds instead of multiplying, built to survive radiation bit flips",
+    tech: ["systemverilog", "cocotb", "sky130", "librelane", "risc-v"],
     status: "active",
+    lead: "bruno",
     highlights: [
-      "measurement accuracy",
-      "response time",
-      "power consumption"
+      "16×16 array, accumulator and bus: rtl done, all tests pass",
+      "96.7% on mnist, rtl matches python bit-for-bit",
+      "placed and routed on sky130: 1.79 × 1.81 mm"
+    ],
+    link: `${ORG}/8-bit-quant`
+  },
+  {
+    title: "pvt sensor",
+    category: "on-chip monitor · 1 year",
+    description: "ring oscillators and a temperature sensor that track process, voltage and temperature so the chip can tune its own power",
+    tech: ["analog", "xschem", "ngspice", "sky130"],
+    status: "active",
+    lead: "luc + emily",
+    highlights: [
+      "ring oscillator simulated",
+      "frequency vs supply, temperature and corner",
+      "next: ptat temperature sensor"
     ]
   },
   {
-    title: "8-bit quantized model accelerator",
-    category: "flagship project",
-    description: "a three-year effort to speed up neural network math with an 8-bit inference accelerator, from architecture to silicon.",
-    tech: ["architecture", "rtl", "physical design", "verification", "inference"],
+    title: "custom sram",
+    category: "memory · 1 year",
+    description: "1 kb of on-chip memory (256 × 32), measured on the monitor chip, then reused inside the accelerator",
+    tech: ["6t bitcell", "openram", "cocotb", "sky130"],
     status: "active",
+    lead: "zeke",
     highlights: [
-      "energy efficiency and latency",
-      "compute throughput and area",
-      "teams for architecture, rtl, verification, physical design, and inference"
+      "spec and behavioral model done",
+      "8 cocotb tests passing",
+      "next: sense amp, decoder and a small array"
+    ],
+    link: `${ORG}/bos-sram-sky130`
+  },
+  {
+    title: "software and model",
+    category: "accelerator software",
+    description: "quantize a reference model and build the golden simulator the hardware teams test against",
+    tech: ["python", "quantization", "c firmware"],
+    status: "active",
+    lead: "sam",
+    highlights: [
+      "ternary matches int8 accuracy (96.7% vs 96.6%)",
+      "accuracy holds at 1% bit flips (96.4%)",
+      "next: a larger reference model"
     ]
   }
+];
+
+const startHere = [
+  { step: "01", label: "set up the tools", href: `${ORG}/8-bit-quant/blob/main/docs/setup.md` },
+  { step: "02", label: "first task: run make sim", href: `${ORG}/8-bit-quant/issues/1` },
+  { step: "03", label: "pick an issue and contribute", href: `${ORG}/8-bit-quant/blob/main/CONTRIBUTING.md` },
 ];
 
 const pastProjects: Project[] = [
   {
     title: "hungry chippos: 8-bit sar adc",
     category: "ieee sscs chipathon 2026",
-    description: "a six-person bos team designed an 8-bit successive-approximation adc in gf180mcu end-to-end with open-source tools.",
+    description: "six of us designed an 8-bit sar adc in gf180mcu, end to end, with open-source tools",
     image: "/images/hungry_chippos_sar_adc.png",
     tech: ["gf180mcu", "xschem", "ngspice", "klayout", "magic"],
     status: "tapeout-ready",
@@ -112,6 +151,9 @@ const ProjectCard = ({ project }: { project: Project }) => (
         <span className="px-2 py-0.5 bg-white border border-ink/15 rounded text-ink/70 text-xs font-semibold">
           {project.category}
         </span>
+        {project.lead && (
+          <span className="ml-2 text-xs text-ink/60">lead: {project.lead}</span>
+        )}
       </div>
 
       <p className="text-ink/70 mb-4 text-sm">
@@ -156,7 +198,7 @@ const entryLevelProjects = [
   {
     title: "risc-v soc",
     category: "digital design",
-    description: "working with an ibex demo system featuring a complete soc architecture with essential components.",
+    description: "an ibex demo soc with the essential peripherals",
     image: "/images/RISC-V_SoC.png",
     tech: ["risc-v", "verilog", "digital design"],
     status: "active",
@@ -169,7 +211,7 @@ const entryLevelProjects = [
   {
     title: "systolic array",
     category: "digital design",
-    description: "edge transformer and accelerator architectures with software/hardware co-design.",
+    description: "edge transformer accelerators with hardware/software co-design",
     image: "/images/systolic_array.png",
     tech: ["hardware acceleration", "co-design", "ml"],
     status: "active",
@@ -182,7 +224,7 @@ const entryLevelProjects = [
   {
     title: "design space exploration",
     category: "digital design",
-    description: "finding optimal software/hardware designs by mapping transformer design space with ppa analysis.",
+    description: "mapping the transformer design space with ppa analysis",
     image: "/images/design_space_exploration.png",
     tech: ["ppa analysis", "optimization", "architecture"],
     status: "active",
@@ -195,7 +237,7 @@ const entryLevelProjects = [
   {
     title: "pll (phase-locked loop)",
     category: "custom design",
-    description: "frequency multiplier taking 240mhz input and generating 2.4ghz output signal.",
+    description: "multiplies a 240 mhz input up to 2.4 ghz",
     image: "/images/PLL(Phased-locked_Loop).png",
     tech: ["analog design", "rf", "clock generation"],
     status: "active",
@@ -211,7 +253,7 @@ const advancedProjects = [
   {
     title: "5ghz trx",
     category: "rf design",
-    description: "advanced rf transceiver with stacked class-e power amplifier and integrated dual-issue risc-v processor.",
+    description: "rf transceiver with a stacked class-e power amplifier and a dual-issue risc-v core",
     image: "/images/5GHz_TRX.png",
     tech: ["rf design", "power amplifier", "risc-v"],
     status: "active",
@@ -332,11 +374,11 @@ export default function ProjectsPage() {
           message: ""
         });
       } else {
-        alert("there was an error submitting your form. please try again.");
+        alert("something went wrong, please try again");
         console.error("Submission error:", result.error);
       }
     } catch (error) {
-      alert("there was an error submitting your form. please try again.");
+      alert("something went wrong, please try again");
       console.error("Submission error:", error);
     }
   };
@@ -359,7 +401,7 @@ export default function ProjectsPage() {
             projects & <span className="text-brown-red">join us</span>
           </h1>
           <p className="text-xl md:text-2xl text-ink/70 max-w-3xl mx-auto">
-            explore our cutting-edge research and become part of brown's open-source chip design community
+            what we're building this year and how to jump in
           </p>
           <div className="w-24 h-1 bg-brown-red mx-auto mt-8" />
         </div>
@@ -370,7 +412,7 @@ export default function ProjectsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-ink mb-4">current projects</h2>
-            <p className="text-ink/70">real technical projects pushing the boundaries of chip design</p>
+            <p className="text-ink/70">four teams, one chip: every block plugs into the accelerator</p>
           </div>
 
           {/* 2026-2027 Projects */}
@@ -380,6 +422,27 @@ export default function ProjectsPage() {
               {currentProjects.map((project) => (
                 <ProjectCard key={project.title} project={project} />
               ))}
+            </div>
+
+            <div className="mt-8 border border-ink/15 rounded-xl p-6 bg-white">
+              <h4 className="text-lg font-bold text-ink mb-4">
+                new here? <span className="text-brown-red">start here</span>
+              </h4>
+              <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {startHere.map((s) => (
+                  <li key={s.step}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-baseline gap-3 text-ink/80 hover:text-brown-red transition-colors"
+                    >
+                      <span className="font-mono text-xs text-brown-red">{s.step}</span>
+                      <span>{s.label} →</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
 
@@ -539,7 +602,7 @@ export default function ProjectsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-ink mb-4">meetings</h2>
-            <p className="text-ink/70">past meetings and presentations from our community</p>
+            <p className="text-ink/70">slides from every general meeting</p>
           </div>
 
           {academicYears
@@ -770,7 +833,7 @@ export default function ProjectsPage() {
                 join our <span className="text-brown-red">slack</span>
               </h2>
               <p className="text-ink/70 mb-4">
-                scan the qr code with your phone to join the bos slack for announcements, project chats, and tool help.
+                scan to join for announcements, team channels and tool help
               </p>
               <p className="text-ink/50 text-sm">
                 general meetings: sundays 4-5pm, erc 125
@@ -788,7 +851,7 @@ export default function ProjectsPage() {
               register your interest
             </h2>
             <p className="text-ink/70">
-              fill out the form below and we'll get in touch with you about joining bos
+              fill this out and we'll reach out
             </p>
           </div>
 
