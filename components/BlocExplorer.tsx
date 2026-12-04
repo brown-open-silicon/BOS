@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import Popup from "./Popup";
+import { PILLARS, pillarByKey, type PillarKey } from "./bloc-data";
+
+const BlocCube = dynamic(() => import("./BlocCube"), {
+  ssr: false,
+  loading: () => <div className="flex h-full items-center justify-center font-mono text-xs text-ink/50">loading the cube…</div>,
+});
+
+function LetterTile({ letter, color, size = 40 }: { letter: string; color: string; size?: number }) {
+  return (
+    <span
+      className="flex flex-shrink-0 items-center justify-center font-serif font-semibold text-white"
+      style={{ width: size, height: size, background: color, fontSize: size * 0.55 }}
+      aria-hidden="true"
+    >
+      {letter}
+    </span>
+  );
+}
+
+export default function BlocExplorer() {
+  const [selected, setSelected] = useState<PillarKey | null>(null);
+  const [hovered, setHovered] = useState<PillarKey | null>(null);
+  // the 3d cube only loads on wider screens; phones get the four cards
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const pillar = selected ? pillarByKey[selected] : null;
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_1.1fr]">
+        <div>
+          <h1 className="mb-2 text-4xl leading-none md:text-6xl">
+            the <span className="text-brown-red">bloc</span> framework
+          </h1>
+          <p className="mb-6 text-lg text-ink/70">
+            our guiding principles: build, learn, open, connect
+            <span className="hidden md:inline"> · drag the cube to spin it, click a face to open it</span>
+          </p>
+
+          {/* the framework overview, one row per pillar; on desktop each row also opens its face */}
+          <ul className="hidden border-t border-ink md:block">
+            {PILLARS.map((p) => (
+              <li key={p.key}>
+                <button
+                  type="button"
+                  onClick={() => setSelected(p.key)}
+                  onMouseEnter={() => setHovered(p.key)}
+                  onMouseLeave={() => setHovered(null)}
+                  className={`grid w-full grid-cols-[40px_1fr] items-center gap-4 border-b border-ink py-3 text-left transition-colors ${
+                    hovered === p.key ? "bg-white" : ""
+                  }`}
+                >
+                  <LetterTile letter={p.letter} color={p.color} />
+                  <span>
+                    <span className="font-serif text-xl font-semibold">{p.key}</span>
+                    <span className="ml-3 font-mono text-[11px] text-ink/60">{p.focus.join(" · ")}</span>
+                    <span className="block text-sm text-ink/70">{p.impact}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {/* phones: the four modules, compact */}
+          <ul className="grid grid-cols-2 gap-2 md:hidden">
+            {PILLARS.map((p) => (
+              <li key={p.key} className="border border-ink/15 bg-white p-3">
+                <div className="mb-1.5 flex items-center gap-2">
+                  <LetterTile letter={p.letter} color={p.color} size={26} />
+                  <h2 className="font-serif text-lg font-semibold leading-none">{p.key}</h2>
+                </div>
+                <p className="mb-1 text-xs leading-snug text-ink/70">{p.impact}</p>
+                <ul className="font-mono text-[10px] leading-snug text-ink/60">
+                  {p.focus.map((f) => (
+                    <li key={f}>· {f}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {desktop && (
+          <div className="relative h-[460px] border border-ink bg-white lg:h-[520px]">
+            <BlocCube hovered={hovered} onHover={setHovered} onSelect={setSelected} paused={!!selected} />
+            <p className="pointer-events-none absolute bottom-2 left-3 font-mono text-[11px] text-ink/50">
+              {hovered ? `click: ${hovered}` : "drag to spin · click a face"}
+            </p>
+          </div>
+        )}
+      </div>
+
+      <Popup
+        open={!!pillar}
+        onClose={() => setSelected(null)}
+        kicker={pillar ? `${pillar.letter} · bloc` : undefined}
+        title={pillar?.key ?? ""}
+        accent={pillar?.color}
+      >
+        {pillar && (
+          <>
+            <p className="mb-4 text-lg leading-relaxed text-ink/80">{pillar.impact}</p>
+            <p className="mb-1 font-mono text-xs text-ink/50">focus areas</p>
+            <ul className="space-y-1">
+              {pillar.focus.map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5" style={{ background: pillar.color }} />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Popup>
+    </section>
+  );
+}

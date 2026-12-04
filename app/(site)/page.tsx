@@ -3,91 +3,8 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import NextMeeting from "@/components/NextMeeting";
 import Wafer3D from "@/components/Wafer3D";
-
-const curriculum = [
-  {
-    level: "physical level",
-    color: "from-red-600 to-red-400",
-    courses: [
-      {
-        code: "engn 0510",
-        name: "electromagnetism",
-        description: "foundation in electromagnetic theory"
-      }
-    ]
-  },
-  {
-    level: "device level",
-    color: "from-orange-600 to-orange-400",
-    courses: [
-      {
-        code: "engn 0520",
-        name: "circuits & signals",
-        description: "basic circuit analysis and signal processing"
-      }
-    ]
-  },
-  {
-    level: "circuit level",
-    color: "from-yellow-600 to-yellow-400",
-    courses: [
-      {
-        code: "engn 1570",
-        name: "linear systems",
-        description: "linear system analysis and design"
-      },
-      {
-        code: "engn 1620",
-        name: "analog electronics",
-        description: "analog circuit design fundamentals"
-      }
-    ]
-  },
-  {
-    level: "logic level",
-    color: "from-green-600 to-green-400",
-    courses: [
-      {
-        code: "engn 1630",
-        name: "digital electronics",
-        description: "digital logic and circuit design"
-      }
-    ]
-  },
-  {
-    level: "system level",
-    color: "from-blue-600 to-blue-400",
-    courses: [
-      {
-        code: "engn 1650",
-        name: "embedded systems",
-        description: "microcontroller programming and hardware integration"
-      },
-      {
-        code: "engn 2912e",
-        name: "low power vlsi",
-        description: "includes tapeout project - design to fabrication",
-        highlight: true
-      },
-      {
-        code: "engn 2912k",
-        name: "mixed-signal",
-        description: "analog and digital circuit integration"
-      }
-    ]
-  },
-  {
-    level: "architecture level",
-    color: "from-purple-600 to-purple-400",
-    courses: [
-      {
-        code: "engn 1640",
-        name: "computer architecture",
-        description: "cpu design and computer organization"
-      }
-    ]
-  }
-];
+import CourseTree from "@/components/CourseTree";
+import Sponsors from "@/components/Sponsors";
 
 const numbers = [
   { value: "25+", label: "members at meetings" },
@@ -155,10 +72,10 @@ export default function Home() {
         <div>
           <p className="mb-6 font-mono text-xs tracking-wide text-ink/60">brown university · providence, ri</p>
           <h1 className="mb-6 text-6xl leading-[0.95] sm:text-7xl">
-            we design real chips, <em className="text-brown-red">in the open</em>
+            we design <em className="text-brown-red">open source</em> chips
           </h1>
           <p className="mb-8 max-w-lg text-xl leading-relaxed text-ink/80">
-            a student club building chips with open-source tools · this year: a ternary ai accelerator, on-chip sensors and custom sram
+            brown open silicon (bos) is a student club that builds chips with free, open-source tools · last summer six of us took an 8-bit sar adc from a blank schematic to an lvs/drc-ready layout for the fab, coming in early 2027
           </p>
           <div className="mb-8 flex flex-wrap gap-3">
             <Link href="/projects#register" className="inline-flex items-center bg-brown-red px-6 py-3.5 font-semibold text-white transition-colors hover:bg-bear">
@@ -190,6 +107,8 @@ export default function Home() {
         </figure>
       </section>
 
+      <Sponsors />
+
       {/* numbers */}
       <section className="bg-bear text-paper">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 sm:grid-cols-3 sm:px-6 lg:grid-cols-5 lg:px-8">
@@ -203,27 +122,22 @@ export default function Home() {
       </section>
 
       {/* process */}
-      <section id="process" className="scroll-mt-16 mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <h2 className="text-5xl leading-none sm:text-6xl">from a sketch to silicon, in four steps</h2>
-          <p className="text-lg text-ink/75">
-            no experience needed · real files from our adc, the same steps new members learn on sundays
-          </p>
-        </div>
+      <section id="process" className="scroll-mt-16 mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <h2 className="mb-6 text-4xl leading-none sm:text-5xl">4 steps to make it fab ready</h2>
 
-        <ol className="grid grid-cols-1 border-l border-t border-ink md:grid-cols-2">
+        <ol className="grid grid-cols-1 border-l border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
             <li key={s.n} className="flex flex-col border-b border-r border-ink bg-white">
-              <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/15 p-5">
+              <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/15 p-3">
                 <Image src={s.src} alt={s.alt} width={s.w} height={s.h} className="max-h-full w-auto object-contain" />
               </div>
-              <div className="p-6">
-                <div className="mb-2 flex items-baseline justify-between gap-4 font-mono text-xs">
+              <div className="p-4">
+                <div className="mb-1 flex items-baseline justify-between gap-4 font-mono text-[11px]">
                   <span className="text-brown-red">{s.n}</span>
                   <span className="text-ink/60">{s.tool}</span>
                 </div>
-                <h3 className="mb-2 font-serif text-2xl font-semibold">{s.title}</h3>
-                <p className="text-ink/75">{s.body}</p>
+                <h3 className="mb-1 font-serif text-xl font-semibold">{s.title}</h3>
+                <p className="text-sm text-ink/75">{s.body}</p>
               </div>
             </li>
           ))}
@@ -273,53 +187,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* curriculum as a layer stack */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl">
-          <h2 className="mb-4 text-5xl leading-none">courses, bottom to top</h2>
+      {/* curriculum as a tree, physics at the root */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-8 max-w-2xl">
+          <h2 className="mb-3 text-5xl leading-none">courses, bottom to top</h2>
           <p className="text-lg text-ink/75">
             start at the physics, work up to architecture · engn 2912e ends in a real tapeout
           </p>
         </div>
-
-        <ol className="border-t border-ink">
-          {curriculum.map((level, i) => (
-            <li key={level.level} className="grid grid-cols-1 gap-3 border-b border-ink py-5 md:grid-cols-[220px_1fr]">
-              <div className="font-mono text-sm">
-                <span className="text-brown-red">L{i + 1}</span> · {level.level}
-              </div>
-              <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-                {level.courses.map((course) => (
-                  <div key={course.code}>
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <span className="font-mono text-xs text-ink/60">{course.code}</span>
-                      <span className="font-semibold">{course.name}</span>
-                      {course.highlight && (
-                        <span className="bg-gold px-1.5 py-0.5 font-mono text-[10px] text-ink">tapeout</span>
-                      )}
-                    </div>
-                    <p className="text-sm text-ink/70">{course.description}</p>
-                  </div>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* support */}
-      <section className="border-t border-ink">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:gap-12 lg:px-8">
-          <p className="font-mono text-xs text-ink/60">supported by</p>
-          <ul className="flex flex-wrap gap-x-12 gap-y-4 font-serif text-2xl font-semibold">
-            <li>
-              <a href="https://engineering.brown.edu" className="hover:text-brown-red">brown university school of engineering</a>
-            </li>
-            <li>
-              <a href="https://www.cadence.com" className="hover:text-brown-red">cadence design systems</a>
-            </li>
-          </ul>
-        </div>
+        <CourseTree />
       </section>
 
       {/* cta */}

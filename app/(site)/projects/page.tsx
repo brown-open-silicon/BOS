@@ -53,7 +53,7 @@ const currentProjects: Project[] = [
     description: "a neural-network chip whose weights are only -1, 0 or +1, so it adds instead of multiplying, built to survive radiation bit flips",
     tech: ["systemverilog", "cocotb", "sky130", "librelane", "risc-v"],
     status: "active",
-    lead: "bruno",
+    lead: "bruno + sam (integration)",
     highlights: [
       "16×16 array, accumulator and bus: rtl done, all tests pass",
       "96.7% on mnist, rtl matches python bit-for-bit",
@@ -67,7 +67,7 @@ const currentProjects: Project[] = [
     description: "ring oscillators and a temperature sensor that track process, voltage and temperature so the chip can tune its own power",
     tech: ["analog", "xschem", "ngspice", "sky130"],
     status: "active",
-    lead: "luc + emily",
+    lead: "emily + luc",
     highlights: [
       "ring oscillator simulated",
       "frequency vs supply, temperature and corner",
@@ -844,23 +844,23 @@ export default function ProjectsPage() {
       </section>
 
       {/* Registration Form */}
-      <section id="register" className="py-20 grid-bg border-t border-ink/15">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-ink mb-4">
+      <section id="register" className="scroll-mt-16 py-10 grid-bg border-t border-ink/15">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-5">
+            <h2 className="text-2xl font-bold text-ink mb-1">
               register your interest
             </h2>
-            <p className="text-ink/70">
+            <p className="text-sm text-ink/70">
               fill this out and we'll reach out
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="border border-ink/15 rounded-xl p-8 bg-paper/60 ">
-            <div className="space-y-6">
+          <form onSubmit={handleSubmit} className="border border-ink/15 rounded-xl p-5 bg-paper/60 ">
+            <div className="space-y-3">
               {/* Name */}
               <div>
-                <label htmlFor="name" className="flex items-center space-x-2 text-ink font-semibold mb-2">
-                  <User size={18} className="text-brown-red" />
+                <label htmlFor="name" className="flex items-center space-x-2 text-ink text-sm font-semibold mb-1">
+                  <User size={14} className="text-brown-red" />
                   <span>full name *</span>
                 </label>
                 <input
@@ -870,15 +870,15 @@ export default function ProjectsPage() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
+                  className="w-full px-3 py-2 text-sm bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
                   placeholder="john doe"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label htmlFor="email" className="flex items-center space-x-2 text-ink font-semibold mb-2">
-                  <Mail size={18} className="text-brown-red" />
+                <label htmlFor="email" className="flex items-center space-x-2 text-ink text-sm font-semibold mb-1">
+                  <Mail size={14} className="text-brown-red" />
                   <span>email address *</span>
                 </label>
                 <input
@@ -888,15 +888,15 @@ export default function ProjectsPage() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
+                  className="w-full px-3 py-2 text-sm bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
                   placeholder="john.doe@brown.edu"
                 />
               </div>
 
               {/* Year */}
               <div>
-                <label htmlFor="year" className="flex items-center space-x-2 text-ink font-semibold mb-2">
-                  <Calendar size={18} className="text-brown-red" />
+                <label htmlFor="year" className="flex items-center space-x-2 text-ink text-sm font-semibold mb-1">
+                  <Calendar size={14} className="text-brown-red" />
                   <span>year *</span>
                 </label>
                 <select
@@ -905,7 +905,7 @@ export default function ProjectsPage() {
                   required
                   value={formData.year}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white border border-ink/15 rounded-lg text-ink focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
+                  className="w-full px-3 py-2 text-sm bg-white border border-ink/15 rounded-lg text-ink focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
                 >
                   <option value="" className="bg-paper">select your year</option>
                   <option value="freshman" className="bg-paper">freshman</option>
@@ -918,8 +918,8 @@ export default function ProjectsPage() {
 
               {/* Interests */}
               <div>
-                <label htmlFor="interests" className="flex items-center space-x-2 text-ink font-semibold mb-2">
-                  <Target size={18} className="text-brown-red" />
+                <label htmlFor="interests" className="flex items-center space-x-2 text-ink text-sm font-semibold mb-1">
+                  <Target size={14} className="text-brown-red" />
                   <span>areas of interest</span>
                 </label>
                 <input
@@ -928,24 +928,24 @@ export default function ProjectsPage() {
                   name="interests"
                   value={formData.interests}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
+                  className="w-full px-3 py-2 text-sm bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
                   placeholder="e.g., vlsi, ai for chip design, analog circuits"
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label htmlFor="message" className="flex items-center space-x-2 text-ink font-semibold mb-2">
-                  <MessageSquare size={18} className="text-brown-red" />
+                <label htmlFor="message" className="flex items-center space-x-2 text-ink text-sm font-semibold mb-1">
+                  <MessageSquare size={14} className="text-brown-red" />
                   <span>tell us about yourself</span>
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  rows={4}
+                  rows={2}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all resize-none"
+                  className="w-full px-3 py-2 text-sm bg-white border border-ink/15 rounded-lg text-ink placeholder-ink/40 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all resize-none"
                   placeholder="why are you interested in bos? any prior experience with chip design?"
                 />
               </div>
@@ -953,7 +953,7 @@ export default function ProjectsPage() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full px-6 py-4 bg-brown-red hover:bg-brown-red/90 text-white font-semibold rounded-lg transition-all"
+                className="w-full px-5 py-2.5 bg-brown-red hover:bg-brown-red/90 text-white font-semibold rounded-lg transition-all"
               >
                 submit registration
               </button>

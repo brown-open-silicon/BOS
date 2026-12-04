@@ -1,0 +1,37 @@
+import Image from "next/image";
+
+type Sponsor = {
+  name: string;
+  href: string;
+  /** official logo in /public/images/sponsors; until one is added the name is set as a wordmark */
+  logo?: { src: string; w: number; h: number };
+};
+
+const SPONSORS: Sponsor[] = [
+  { name: "brown university school of engineering", href: "https://engineering.brown.edu" },
+  { name: "cadence design systems", href: "https://www.cadence.com" },
+];
+
+/** "sponsored by" strip, placed right under the hero */
+export default function Sponsors() {
+  return (
+    <section className="border-y border-ink bg-white" aria-label="sponsors">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:gap-10 sm:px-6 lg:px-8">
+        <p className="shrink-0 font-mono text-xs text-ink/60">sponsored by</p>
+        <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
+          {SPONSORS.map((s) => (
+            <li key={s.name}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="block opacity-80 transition-opacity hover:opacity-100" aria-label={s.name}>
+                {s.logo ? (
+                  <Image src={s.logo.src} alt={s.name} width={s.logo.w} height={s.logo.h} className="h-9 w-auto" />
+                ) : (
+                  <span className="font-serif text-xl font-semibold text-ink">{s.name}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

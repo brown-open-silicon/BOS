@@ -13,10 +13,7 @@ export default function Footer() {
             <h3 className="font-serif text-xl font-semibold text-ink mb-4">
               brown open silicon
             </h3>
-            <p className="text-ink/70 text-sm">
-              a student-run chip design club at brown university
-            </p>
-            <p className="text-ink/50 text-sm mt-2">
+            <p className="text-ink/50 text-sm">
               sundays 4–5pm · erc 125
             </p>
           </div>

@@ -1,67 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Award, GraduationCap, Linkedin, User, Users } from "lucide-react";
+import { ArrowRight, Linkedin } from "lucide-react";
 import type { AcademicYear, Member } from "@/src/data/years";
 import { isCurrentYear, membersByGroup } from "@/src/data/years";
 
+function Avatar({ member, size }: { member: Member; size: number }) {
+  return (
+    <div
+      className="flex flex-shrink-0 items-center justify-center overflow-hidden bg-brown-red/70 font-bold text-white"
+      style={{ width: size, height: size }}
+    >
+      {member.image ? (
+        <Image src={member.image} alt={member.name} width={size} height={size} className="h-full w-full object-cover" />
+      ) : (
+        <span aria-hidden="true">
+          {member.name
+            .split(" ")
+            .map((part) => part[0])
+            .join("")
+            .slice(0, 2)}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function MemberCard({ member }: { member: Member }) {
   return (
-    <div className="border border-ink/15 rounded-xl p-6 hover:border-brown-red/50 transition-all bg-white group">
-      <div className="flex items-start space-x-4 mb-4">
-        <div className="w-20 h-20 bg-gradient-to-br from-brown-red/70 to-brown-red/40 rounded-lg flex items-center justify-center text-white text-2xl font-bold flex-shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
-          {member.image ? (
-            <Image
-              src={member.image}
-              alt={member.name}
-              width={80}
-              height={80}
-              className="object-cover w-20 h-20 rounded-lg"
-            />
-          ) : (
-            <span aria-hidden="true">
-              {member.name
-                .split(" ")
-                .map((part) => part[0])
-                .join("")
-                .slice(0, 2)}
-            </span>
-          )}
-        </div>
-
-        <div className="flex-1">
-          <h3 className="text-xl font-bold text-ink mb-1">{member.name}</h3>
-          <p className="text-brown-red text-sm font-semibold mb-2">{member.role}</p>
+    <div className="flex items-center gap-3 border border-ink/15 bg-white p-3 transition-colors hover:border-brown-red/50">
+      <Avatar member={member} size={56} />
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <h3 className="truncate font-sans text-base font-bold text-ink">{member.name}</h3>
           {member.linkedin && (
             <a
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink/50 hover:text-brown-red transition-colors text-sm"
-              aria-label={`${member.name} on LinkedIn`}
+              className="text-ink/40 transition-colors hover:text-brown-red"
+              aria-label={`${member.name} on linkedin`}
             >
-              <Linkedin size={16} />
-              linkedin
+              <Linkedin size={14} />
             </a>
           )}
         </div>
+        {member.credentials && <p className="text-sm font-semibold leading-snug text-brown-red">{member.credentials}</p>}
+        {member.title && <p className="text-xs text-ink/60">{member.title}</p>}
       </div>
+    </div>
+  );
+}
 
-      {(member.title || member.credentials) && (
-        <div className="space-y-2 mb-4">
-          {member.title && (
-            <div className="px-3 py-2 bg-paper/60 rounded-lg border border-ink/15">
-              <p className="text-ink/90 text-sm">{member.title}</p>
-            </div>
-          )}
-          {member.credentials && (
-            <div className="px-3 py-2 bg-paper/60 rounded-lg border border-ink/15">
-              <p className="text-ink/70 text-sm">{member.credentials}</p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {member.description && <p className="text-ink/60 text-sm">{member.description}</p>}
+function Group({ title, members }: { title: string; members: Member[] }) {
+  if (members.length === 0) return null;
+  return (
+    <div className="mb-8">
+      <h2 className="mb-3 !font-mono text-xs !font-normal tracking-wide text-brown-red">{title}</h2>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {members.map((m) => (
+          <MemberCard key={m.name} member={m} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -73,167 +72,71 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
   const archived = !isCurrentYear(year.slug);
 
   return (
-    <div className="pt-16 min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-20 grid-bg border-b border-ink/15">
-        <div className="absolute inset-0 bg-gradient-to-b from-paper via-transparent to-paper pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-ink mb-6">
-            meet our <span className="text-brown-red">team</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-ink/70 max-w-3xl mx-auto">{year.blurb}</p>
-          <div className="w-24 h-1 bg-brown-red mx-auto mt-8 mb-10" />
-
-          {archived && (
-            <p className="mt-6 text-ink/50 text-sm">
-              you&apos;re viewing the {year.label} archive ·{" "}
-              <Link href="/team" className="text-brown-red hover:underline">
-                see the current team →
-              </Link>
-            </p>
-          )}
-        </div>
+    <div className="min-h-screen pt-16">
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-8 sm:px-6 lg:px-8">
+        <h1 className="text-4xl leading-none md:text-5xl">
+          meet our <span className="text-brown-red">team</span>
+          <span className="ml-3 align-middle font-mono text-sm font-normal text-ink/40">{year.label}</span>
+        </h1>
+        {archived && (
+          <p className="mt-3 text-sm text-ink/50">
+            you&apos;re viewing the {year.label} archive ·{" "}
+            <Link href="/team" className="text-brown-red hover:underline">
+              see the current team →
+            </Link>
+          </p>
+        )}
       </section>
 
-      {/* Team Structure Banner */}
-      <section className="py-12 bg-brown-red/10 border-b border-ink/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap justify-center items-center gap-8 text-center">
-            <div className="flex items-center space-x-3">
-              <GraduationCap className="text-brown-red" size={32} />
-              <div className="text-left">
-                <div className="text-ink font-bold text-lg">student-run</div>
-                <div className="text-ink/60 text-sm">by students, for students</div>
-              </div>
-            </div>
-            <div className="hidden md:block w-px h-12 bg-white" />
-            <div className="flex items-center space-x-3">
-              <Award className="text-brown-red" size={32} />
-              <div className="text-left">
-                <div className="text-ink font-bold text-lg">faculty-mentored</div>
-                <div className="text-ink/60 text-sm">expert guidance and support</div>
+      <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+        {faculty.map((advisor) => (
+          <div key={advisor.name} className="mb-8">
+            <h2 className="mb-3 !font-mono text-xs !font-normal tracking-wide text-brown-red">faculty advisor</h2>
+            <div className="flex items-center gap-4 border border-brown-red bg-white p-3">
+              <Avatar member={advisor} size={72} />
+              <div className="min-w-0">
+                <h3 className="font-sans text-lg font-bold text-ink">{advisor.name}</h3>
+                <p className="text-sm font-semibold text-brown-red">
+                  {[advisor.title, advisor.credentials].filter(Boolean).join(" · ")}
+                </p>
+                {advisor.description && <p className="text-sm text-ink/60">{advisor.description}</p>}
               </div>
             </div>
           </div>
-        </div>
+        ))}
+
+        <Group title="officers" members={officers} />
+        <Group title="founding members" members={founding} />
       </section>
 
-      {/* Team Members */}
-      <section className="py-20 bg-paper">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Faculty Advisor */}
-          {faculty.map((advisor) => (
-            <div className="mb-16" key={advisor.name}>
-              <h2 className="text-3xl font-bold text-ink mb-8 flex items-center">
-                <Award className="text-brown-red mr-3" size={32} />
-                faculty advisor
-              </h2>
-
-              <div className="border-2 border-brown-red rounded-xl p-8 bg-gradient-to-br from-brown-red/10 to-transparent ">
-                <div className="flex flex-col md:flex-row gap-6">
-                  <div className="w-32 h-32 bg-gradient-to-br from-brown-red to-red-800 rounded-xl flex items-center justify-center text-white text-4xl font-bold flex-shrink-0 overflow-hidden">
-                    {advisor.image && (
-                      <Image
-                        src={advisor.image}
-                        alt={advisor.name}
-                        width={128}
-                        height={128}
-                        className="object-cover w-32 h-32 rounded-xl"
-                      />
-                    )}
-                  </div>
-
-                  <div className="flex-1">
-                    <h3 className="text-2xl md:text-3xl font-bold text-ink mb-2">{advisor.name}</h3>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      <span className="px-3 py-1 bg-brown-red/20 border border-brown-red rounded-full text-brown-red text-sm font-semibold">
-                        {advisor.title}
-                      </span>
-                      <span className="px-3 py-1 bg-white border border-ink/15 rounded-full text-ink/80 text-sm">
-                        {advisor.credentials}
-                      </span>
-                    </div>
-                    <p className="text-ink/70 text-lg">{advisor.description}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-
-          {/* Officers */}
-          {officers.length > 0 && (
-            <div className="mb-16">
-              <h2 className="text-3xl font-bold text-ink mb-8 flex items-center">
-                <Users className="text-brown-red mr-3" size={32} />
-                officers
-                <span className="ml-3 text-base font-normal text-ink/40">{year.label}</span>
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {officers.map((member) => (
-                  <MemberCard key={member.name} member={member} />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Founding Members */}
-          {founding.length > 0 && (
-            <div>
-              <h2 className="text-3xl font-bold text-ink mb-8 flex items-center">
-                <User className="text-brown-red mr-3" size={32} />
-                founding members
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {founding.map((member) => (
-                  <MemberCard key={member.name} member={member} />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Meetings archived under this year */}
       {year.meetings.length > 0 && (
-        <section className="py-20 bg-paper border-t border-ink/15">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold text-ink mb-2">{year.label} meetings</h2>
-            <p className="text-ink/60 mb-8">slides from every meeting this year</p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {year.meetings.map((meeting) => (
+        <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+          <h2 className="mb-3 !font-mono text-xs !font-normal tracking-wide text-brown-red">{year.label} meetings</h2>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {year.meetings.map((meeting) => (
+              <li key={meeting.slug}>
                 <Link
-                  key={meeting.slug}
                   href={`/meetings/${meeting.slug}`}
-                  className="border border-ink/15 rounded-xl p-5 hover:border-brown-red/50 transition-all bg-white group"
+                  className="group flex items-baseline justify-between gap-3 border border-ink/15 bg-white px-3 py-2 transition-colors hover:border-brown-red/50"
                 >
-                  <h3 className="text-ink font-bold group-hover:text-brown-red transition-colors mb-1">
-                    {meeting.title}
-                  </h3>
-                  <p className="text-ink/50 text-sm">{meeting.date}</p>
+                  <span className="font-semibold text-ink transition-colors group-hover:text-brown-red">{meeting.title}</span>
+                  <span className="shrink-0 font-mono text-[11px] text-ink/50">{meeting.date}</span>
                 </Link>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
-      {/* Join CTA */}
-      <section className="py-20 grid-bg border-t border-ink/15">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-ink mb-4">want to join our team?</h2>
-          <p className="text-lg text-ink/70 mb-8">
-            no experience needed, just curiosity about chips
-          </p>
-          <a
-            href="/projects"
-            className="inline-flex items-center px-8 py-4 bg-brown-red hover:bg-brown-red/90 text-white font-semibold rounded-lg transition-all"
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-4 bg-brown-red px-5 py-5 text-white sm:flex-row sm:items-center">
+          <h2 className="text-2xl md:text-3xl">want to join our team?</h2>
+          <Link
+            href="/projects#register"
+            className="inline-flex items-center bg-white px-5 py-2.5 font-semibold text-brown-red transition-colors hover:bg-gold hover:text-ink"
           >
-            learn more
-          </a>
+            sign up <ArrowRight className="ml-2" size={18} />
+          </Link>
         </div>
       </section>
     </div>

@@ -1,0 +1,126 @@
+"use client";
+
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { Canvas, type ThreeEvent } from "@react-three/fiber";
+import { OrbitControls, useGLTF } from "@react-three/drei";
+import * as THREE from "three";
+import type { PillarKey } from "./bloc-data";
+
+// faces of /BLOC.glb, by material: red B on +x, blue L on -z, green O on -x, purple C on +z
+const BY_MATERIAL: Record<string, PillarKey> = {
+  Material: "build",
+  "Material.002": "learn",
+  "Material.003": "open",
+  "Material.004": "connect",
+};
+
+/** the black core and the base have no letter of their own: pick the side face that was hit */
+function pillarAt(e: ThreeEvent<PointerEvent | MouseEvent>): PillarKey | null {
+  const mesh = e.object as THREE.Mesh;
+  const name = (mesh.material as THREE.Material).name;
+  if (BY_MATERIAL[name]) return BY_MATERIAL[name];
+  const p = mesh.worldToLocal(e.point.clone());
+  const [ax, ay, az] = [Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)];
+  if (ay >= ax && ay >= az) return null;
+  if (ax >= az) return p.x > 0 ? "build" : "open";
+  return p.z > 0 ? "connect" : "learn";
+}
+
+function Model({
+  hovered,
+  onHover,
+  onSelect,
+}: {
+  hovered: PillarKey | null;
+  onHover: (k: PillarKey | null) => void;
+  onSelect: (k: PillarKey) => void;
+}) {
+  const gltf = useGLTF("/BLOC.glb");
+
+  // own copies of the materials so hover glow doesn't leak into the cached model
+  const { scene, mats } = useMemo(() => {
+    const scene = gltf.scene.clone(true);
+    const mats: { mat: THREE.MeshStandardMaterial; pillar: PillarKey }[] = [];
+    scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
+      mesh.material = mat;
+      const pillar = BY_MATERIAL[mat.name];
+      if (pillar) mats.push({ mat, pillar });
+    });
+    return { scene, mats };
+  }, [gltf.scene]);
+
+  useEffect(() => {
+    for (const { mat, pillar } of mats) {
+      mat.emissive = new THREE.Color(pillar === hovered ? mat.color : "#000000");
+      mat.emissiveIntensity = pillar === hovered ? 0.45 : 0;
+    }
+  }, [hovered, mats]);
+
+  return (
+    <primitive
+      object={scene}
+      onPointerMove={(e: ThreeEvent<PointerEvent>) => {
+        e.stopPropagation();
+        onHover(pillarAt(e));
+      }}
+      onPointerOut={() => onHover(null)}
+      onClick={(e: ThreeEvent<MouseEvent>) => {
+        e.stopPropagation();
+        if (e.delta > 6) return; // that was a drag, not a click
+        const k = pillarAt(e);
+        if (k) onSelect(k);
+      }}
+    />
+  );
+}
+
+export default function BlocCube({
+  hovered,
+  onHover,
+  onSelect,
+  paused,
+}: {
+  hovered: PillarKey | null;
+  onHover: (k: PillarKey | null) => void;
+  onSelect: (k: PillarKey) => void;
+  paused: boolean;
+}) {
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    document.body.style.cursor = hovered ? "pointer" : "";
+    return () => {
+      document.body.style.cursor = "";
+    };
+  }, [hovered]);
+
+  return (
+    <Canvas
+      camera={{ position: [13, 8, 13], fov: 36 }}
+      dpr={[1, 2]}
+      className={dragging ? "cursor-grabbing" : "cursor-grab"}
+      onPointerDown={() => setDragging(true)}
+      onPointerUp={() => setDragging(false)}
+    >
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[10, 12, 8]} intensity={2.4} />
+      <directionalLight position={[-8, -6, -10]} intensity={1.2} />
+      <pointLight position={[0, 10, 0]} intensity={1} />
+      <Suspense fallback={null}>
+        <Model hovered={hovered} onHover={onHover} onSelect={onSelect} />
+      </Suspense>
+      <OrbitControls
+        enableZoom={false}
+        enablePan={false}
+        autoRotate={!paused && !hovered && !dragging}
+        autoRotateSpeed={1.6}
+        rotateSpeed={0.8}
+      />
+    </Canvas>
+  );
+}
+
+useGLTF.preload("/BLOC.glb");
