@@ -74,6 +74,8 @@ function Model({
       object={scene}
       onPointerMove={(e: ThreeEvent<PointerEvent>) => {
         e.stopPropagation();
+        // a finger dragging to turn the cube isn't hovering; phones never send the matching "out"
+        if (e.pointerType !== "mouse") return;
         onHover(pillarAt(e));
       }}
       onPointerOut={() => onHover(null)}
@@ -87,15 +89,24 @@ function Model({
   );
 }
 
-/** back the camera off on narrow screens so the whole cube fits the frame */
+const BASE_DISTANCE = Math.hypot(13, 8, 13);
+
+/**
+ * back the camera off on narrow screens so the whole cube fits the frame.
+ * only the distance changes, never the direction, so a turn the visitor made is kept; and it only
+ * reacts to width and height (the canvas's size also carries its page position, which changes on every scroll)
+ */
 function FitCamera() {
-  const { camera, size } = useThree();
+  const camera = useThree((st) => st.camera);
+  const width = useThree((st) => st.size.width);
+  const height = useThree((st) => st.size.height);
   useEffect(() => {
-    const aspect = size.width / size.height;
+    if (!width || !height) return;
+    const aspect = width / height;
     const k = aspect < 1.1 ? 1.1 / aspect : 1;
-    camera.position.set(13 * k, 8 * k, 13 * k);
+    camera.position.setLength(BASE_DISTANCE * k);
     camera.updateProjectionMatrix();
-  }, [camera, size]);
+  }, [camera, width, height]);
   return null;
 }
 
@@ -128,6 +139,12 @@ export default function BlocCube({
       className={dragging ? "cursor-grabbing" : "cursor-grab"}
       onPointerDown={() => setDragging(true)}
       onPointerUp={() => setDragging(false)}
+      onPointerCancel={() => setDragging(false)}
+      onPointerLeave={() => {
+        // the model's own "out" event can be swallowed while orbit-dragging, so leaving the frame always clears it
+        setDragging(false);
+        onHover(null);
+      }}
     >
       <ambientLight intensity={0.9} />
       <directionalLight position={[10, 12, 8]} intensity={2.4} />
