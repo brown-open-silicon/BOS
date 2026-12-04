@@ -98,7 +98,7 @@ function ProjectCard({ p }: { p: Project }) {
           {p.category}
           {p.lead && <span className="text-ink/50"> · lead: {p.lead}</span>}
         </p>
-        <h3 className="mb-1 font-serif text-2xl font-semibold leading-tight">{p.title}</h3>
+        <h3 className="mb-1 tracking-tight text-2xl font-semibold leading-tight">{p.title}</h3>
         <p className="mb-3 text-sm text-ink/75">{p.description}</p>
         <ul className="mb-3 space-y-1 text-sm">
           {p.highlights.map((h) => (

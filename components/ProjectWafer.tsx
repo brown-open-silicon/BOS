@@ -284,7 +284,7 @@ export default function ProjectWafer() {
                 )}
               </span>
               <span>
-                <span className="block font-serif text-xl font-semibold leading-tight">{p.name}</span>
+                <span className="block tracking-tight text-xl font-semibold leading-tight">{p.name}</span>
                 <span className="font-mono text-[11px] text-ink/60">{p.tag}</span>
               </span>
             </button>

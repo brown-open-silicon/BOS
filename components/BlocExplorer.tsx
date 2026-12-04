@@ -13,7 +13,7 @@ const BROWN_ENGINEERING = "https://engineering.brown.edu";
 function LetterTile({ letter, color, size = 40 }: { letter: string; color: string; size?: number }) {
   return (
     <span
-      className="flex flex-shrink-0 items-center justify-center font-serif font-semibold text-white"
+      className="flex flex-shrink-0 items-center justify-center tracking-tight font-semibold text-white"
       style={{ width: size, height: size, background: color, fontSize: size * 0.55 }}
       aria-hidden="true"
     >
@@ -86,7 +86,7 @@ export default function BlocExplorer() {
                 >
                   <LetterTile letter={p.letter} color={p.color} />
                   <span>
-                    <span className="font-serif text-xl font-semibold">{p.key}</span>
+                    <span className="tracking-tight text-xl font-semibold">{p.key}</span>
                     <span className="ml-3 font-mono text-[11px] text-ink/60">{p.focus.join(" · ")}</span>
                     <span className="block text-sm text-ink/70">{p.impact}</span>
                   </span>
@@ -101,7 +101,7 @@ export default function BlocExplorer() {
               <li key={p.key} className="border border-ink/15 bg-card p-3">
                 <div className="mb-1.5 flex items-center gap-2">
                   <LetterTile letter={p.letter} color={p.color} size={26} />
-                  <h2 className="font-serif text-lg font-semibold leading-none">{p.key}</h2>
+                  <h2 className="tracking-tight text-lg font-semibold leading-none">{p.key}</h2>
                 </div>
                 <p className="mb-1 text-xs leading-snug text-ink/70">{p.impact}</p>
                 <ul className="font-mono text-[10px] leading-snug text-ink/60">

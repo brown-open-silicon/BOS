@@ -35,7 +35,7 @@ export default function Sponsors() {
                 {s.logo ? (
                   <Image src={s.logo.src} alt={s.name} width={s.logo.w} height={s.logo.h} unoptimized className={`${s.logo.className} w-auto`} />
                 ) : (
-                  <span className="font-serif text-xl font-semibold text-ink">{s.name}</span>
+                  <span className="tracking-tight text-xl font-semibold text-ink">{s.name}</span>
                 )}
               </a>
             </li>

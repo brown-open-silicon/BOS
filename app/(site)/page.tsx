@@ -8,14 +8,6 @@ import { LoadingImage } from "@/components/LogoLoader";
 import CourseTree from "@/components/CourseTree";
 import Sponsors from "@/components/Sponsors";
 
-const numbers = [
-  { value: "25+", label: "members at meetings" },
-  { value: "4", label: "project teams" },
-  { value: "96.7%", label: "ternary model accuracy" },
-  { value: "1.8 mm", label: "accelerator die, sky130" },
-  { value: "862/862", label: "lvs match, sar adc" },
-];
-
 const steps = [
   {
     n: "01",
@@ -86,18 +78,6 @@ export default function Home() {
 
       <Sponsors />
 
-      {/* numbers */}
-      <section className="bg-[#4E3629] text-[#F3EEE6]">
-        <dl className="mx-auto grid max-w-6xl grid-cols-3 gap-x-3 px-4 py-2 sm:gap-px sm:px-6 sm:py-0 lg:grid-cols-5 lg:px-8">
-          {numbers.map((n) => (
-            <div key={n.label} className="py-1.5 sm:py-6 sm:pr-4">
-              <dt className="mb-0.5 font-mono text-[10px] leading-tight text-[#F3EEE6]/70 sm:mb-1 sm:text-xs">{n.label}</dt>
-              <dd className="font-serif text-xl font-semibold text-gold sm:text-4xl">{n.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* process */}
       <section id="process" className="scroll-mt-16 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <h2 className="mb-4 text-3xl leading-none sm:mb-6 sm:text-5xl">4 steps to make it fab ready</h2>
@@ -113,7 +93,7 @@ export default function Home() {
                   <span className="text-brown-red">{s.n}</span>
                   <span className="truncate text-ink/60">{s.tool}</span>
                 </div>
-                <h3 className="font-serif text-base font-semibold leading-tight sm:mb-1 sm:text-xl">{s.title}</h3>
+                <h3 className="tracking-tight text-base font-semibold leading-tight sm:mb-1 sm:text-xl">{s.title}</h3>
                 <p className="hidden text-sm text-ink/75 sm:block">{s.body}</p>
               </div>
             </li>
