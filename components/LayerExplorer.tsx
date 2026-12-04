@@ -93,7 +93,7 @@ function CrossSection({ layers, active }: { layers: Layer[]; active: number }) {
   return (
     <svg viewBox="0 0 360 190" className="w-full" role="img" aria-label={`cross-section with ${layers[active].name} highlighted`}>
       <rect x="10" y="150" width="280" height="34" fill="rgb(var(--c-ink) / 0.06)" stroke="rgb(var(--c-ink) / 0.3)" strokeWidth="0.8" />
-      <text x="16" y="178" fontSize="8" fill="rgb(var(--c-ink) / 0.5)" fontFamily="monospace">p-substrate</text>
+      <text x="16" y="178" fontSize="8" fill="rgb(var(--c-ink) / 0.5)" fontFamily="var(--font-mono), monospace">p-substrate</text>
       {r(0, 160, 150, 120, 26, "nw")}
       {[[30, 40], [90, 40], [180, 40], [235, 40]].map(([x, w], k) => r(1, x, 150, w, 6, `act${k}`))}
       {[[62, 16], [212, 16]].map(([x, w], k) => r(2, x, 140, w, 9, `poly${k}`))}
@@ -107,7 +107,7 @@ function CrossSection({ layers, active }: { layers: Layer[]; active: number }) {
       {[[100, 115], [200, 115], [70, 97], [180, 97], [60, 68], [210, 68], [120, 47], [220, 47]].map(([x, y], k) => (
         <rect key={`v${k}`} x={x} y={y} width="4" height="7" fill="rgb(var(--c-ink) / 0.35)" />
       ))}
-      <text x="296" y={labelY[active] + 3} fontSize="9" fill="rgb(var(--c-ink))" fontFamily="monospace" fontWeight="bold">
+      <text x="296" y={labelY[active] + 3} fontSize="9" fill="rgb(var(--c-ink))" fontFamily="var(--font-mono), monospace" fontWeight="bold">
         ← {layers[active].name}
       </text>
     </svg>
@@ -217,7 +217,7 @@ function LayerView({ layers, index, plate, onClose, onStep }: { layers: Layer[];
               <p className="font-mono text-[11px] text-brown-red">
                 layer {index + 1} of {N} · gds {layer.gds}
               </p>
-              <h3 className="flex items-center gap-2 font-serif text-3xl font-semibold leading-tight">
+              <h3 className="flex items-center gap-2 tracking-tight text-3xl font-semibold leading-tight">
                 <span className="h-5 w-5 shrink-0 border border-ink/30" style={{ background: layer.color }} />
                 {layer.name}
               </h3>

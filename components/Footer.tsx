@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* About */}
           <div>
-            <h3 className="font-serif text-xl font-semibold text-ink mb-4">
+            <h3 className="tracking-tight text-xl font-semibold text-ink mb-4">
               brown open silicon
             </h3>
             <p className="text-ink/50 text-sm">

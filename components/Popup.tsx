@@ -56,7 +56,7 @@ export default function Popup({ open, onClose, kicker, title, accent = "#C00404"
             </button>
             <div className="p-6 pr-10">
               {kicker && <p className="mb-1 font-mono text-xs text-brown-red">{kicker}</p>}
-              <h3 className="mb-3 font-serif text-3xl font-semibold leading-tight">{title}</h3>
+              <h3 className="mb-3 tracking-tight text-3xl font-semibold leading-tight">{title}</h3>
               {children}
             </div>
           </motion.div>

@@ -21,8 +21,8 @@
   }
   .site h1,
   .site h2 {
-    @apply font-serif font-semibold;
-    letter-spacing: -0.01em;
+    @apply font-semibold;
+    letter-spacing: -0.03em;
   }
 }
 
