@@ -47,7 +47,7 @@ export default function WaferHero({ children }: { children: React.ReactNode }) {
       cv.style.width = `${w}px`;
       cv.style.height = `${h}px`;
       // big enough that the top and bottom are cut; the sides curve away on wide screens
-      R = Math.max(h * 1.6, Math.min(w * 0.46, 640));
+      R = Math.max(h * 1.25, Math.min(w * 0.3, 420));
       cols = Math.ceil((2 * R) / DIE);
       rows = cols;
       ox = w / 2 - (cols * DIE) / 2;
@@ -107,14 +107,6 @@ export default function WaferHero({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // the cursor's light
-      if (mouse.in) {
-        const spot = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 160);
-        spot.addColorStop(0, "rgba(255,255,255,0.45)");
-        spot.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = spot;
-        ctx.fillRect(0, 0, w, h);
-      }
     };
 
     const tick = (now: number) => {
@@ -140,7 +132,6 @@ export default function WaferHero({ children }: { children: React.ReactNode }) {
     };
     const onLeave = () => {
       mouse.in = false;
-      if (reduced) draw(performance.now());
     };
 
     resize();
@@ -170,7 +161,7 @@ export default function WaferHero({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <section ref={wrapRef} className="relative h-56 overflow-hidden border-b border-ink bg-paper md:h-64">
+    <section ref={wrapRef} className="relative h-36 overflow-hidden border-b border-ink bg-paper md:h-44">
       <canvas ref={canvasRef} className="absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none relative flex h-full items-center justify-center">{children}</div>
     </section>

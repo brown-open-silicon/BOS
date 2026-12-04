@@ -82,7 +82,7 @@ const lastYear = [
 
 function ProjectCard({ p }: { p: Project }) {
   return (
-    <article className="flex flex-col border border-ink bg-white">
+    <article className="flex flex-col border border-ink bg-card">
       {p.image && (
         <LoadingImage
           src={p.image.src}
@@ -138,7 +138,9 @@ export default function ProjectsPage() {
   return (
     <div className="pt-16">
       <WaferHero>
-        <h1 className="text-5xl leading-none [text-shadow:0_0_18px_#F3EEE6,0_0_36px_#F3EEE6,0_0_6px_#F3EEE6] md:text-7xl">projects</h1>
+        <h1 className="text-5xl leading-none md:text-6xl" style={{ textShadow: "0 0 6px rgb(var(--c-paper)), 0 0 18px rgb(var(--c-paper)), 0 0 36px rgb(var(--c-paper))" }}>
+          projects
+        </h1>
       </WaferHero>
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
@@ -163,7 +165,7 @@ export default function ProjectsPage() {
             <Heading note="2025-2026">last year</Heading>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {lastYear.map((p) => (
-                <li key={p.title} className="border border-ink/20 bg-white">
+                <li key={p.title} className="border border-ink/20 bg-card">
                   <LoadingImage
                     src={p.image}
                     alt={p.title}
@@ -206,7 +208,7 @@ export default function ProjectsPage() {
                       return (
                         <li key={m.slug} className="border-b border-ink/15">
                           {m.pdf ? (
-                            <Link href={`/meetings/${m.slug}`} className="flex items-baseline gap-3 py-2 text-sm transition-colors hover:bg-white hover:text-brown-red">
+                            <Link href={`/meetings/${m.slug}`} className="flex items-baseline gap-3 py-2 text-sm transition-colors hover:bg-card hover:text-brown-red">
                               {row}
                             </Link>
                           ) : (

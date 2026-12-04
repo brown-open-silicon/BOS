@@ -21,7 +21,7 @@ export default function WaferDesigns() {
       <p className="mb-10 text-ink/70">four takes on the home page wafer · hover or click a project under each one</p>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
         {VARIANTS.map((v) => (
-          <section key={v.key} className="border border-ink bg-white p-4">
+          <section key={v.key} className="border border-ink bg-card p-4">
             <h2 className="text-2xl">{v.key}</h2>
             <p className="mb-2 font-mono text-[11px] text-ink/60">{v.note}</p>
             <ProjectWafer variant={v.key} compact />

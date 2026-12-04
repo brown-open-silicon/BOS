@@ -66,7 +66,7 @@ export default function BlocExplorer() {
                   onMouseEnter={() => setHovered(p.key)}
                   onMouseLeave={() => setHovered(null)}
                   className={`grid w-full grid-cols-[40px_1fr] items-center gap-4 border-b border-ink py-3 text-left transition-colors ${
-                    hovered === p.key ? "bg-white" : ""
+                    hovered === p.key ? "bg-card" : ""
                   }`}
                 >
                   <LetterTile letter={p.letter} color={p.color} />
@@ -83,7 +83,7 @@ export default function BlocExplorer() {
           {/* phones: the four modules, compact */}
           <ul className="grid grid-cols-2 gap-2 md:hidden">
             {PILLARS.map((p) => (
-              <li key={p.key} className="border border-ink/15 bg-white p-3">
+              <li key={p.key} className="border border-ink/15 bg-card p-3">
                 <div className="mb-1.5 flex items-center gap-2">
                   <LetterTile letter={p.letter} color={p.color} size={26} />
                   <h2 className="font-serif text-lg font-semibold leading-none">{p.key}</h2>
@@ -100,7 +100,7 @@ export default function BlocExplorer() {
         </div>
 
         {desktop && (
-          <div className="relative h-[460px] border border-ink bg-white lg:h-[520px]">
+          <div className="relative h-[460px] border border-ink bg-card lg:h-[520px]">
             {!cubeReady && <LogoLoader size={72} />}
             <div className={`h-full w-full transition-opacity duration-500 ${cubeReady ? "opacity-100" : "opacity-0"}`}>
               <BlocCube hovered={hovered} onHover={setHovered} onSelect={onCubeSelect} onLoaded={onCubeLoaded} paused={!!selected} />

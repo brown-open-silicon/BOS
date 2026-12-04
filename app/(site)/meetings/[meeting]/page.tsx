@@ -55,7 +55,7 @@ export default function MeetingPage() {
       {/* PDF Viewer */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-xl overflow-hidden shadow-2xl">
+          <div className="bg-card rounded-xl overflow-hidden shadow-2xl">
             {meeting.pdf ? (
               <embed
               src={meeting.pdf}

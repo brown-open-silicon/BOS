@@ -166,7 +166,7 @@ export default function CourseTree() {
                 d={`M ${a.x} ${y1} C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${y2}`}
                 fill="none"
                 vectorEffect="non-scaling-stroke"
-                stroke={lit ? "#C00404" : "rgba(42,30,23,0.45)"}
+                stroke={lit ? "#C00404" : "rgb(var(--c-ink) / 0.45)"}
                 strokeWidth={lit ? 2.5 : 1.25}
                 strokeDasharray={kind === "builds" ? "5 5" : undefined}
                 style={{ transition: "stroke 200ms, stroke-width 200ms" }}
@@ -190,7 +190,7 @@ export default function CourseTree() {
               onBlur={() => setHover(null)}
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.9 }}
-              className={`block border bg-white px-2 py-1.5 text-left transition-colors md:px-3 md:py-2 ${
+              className={`block border bg-card px-2 py-1.5 text-left transition-colors md:px-3 md:py-2 ${
                 focus === c.code ? "border-brown-red shadow-[3px_3px_0_0_#C00404]" : "border-ink hover:border-brown-red"
               } ${c.tapeout ? "border-b-4 border-b-gold md:border-b" : ""}`}
               aria-label={`${c.code} ${c.name}: more about this course`}

@@ -319,32 +319,38 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
   const [ready, setReady] = useState(false);
   const [mark, setMark] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [rot, setRot] = useState(-8);
-  const [tilt, setTilt] = useState(30);
+  const tilt = 30;
   const [dragging, setDragging] = useState(false);
-  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; a: number; moved: boolean } | null>(null);
   const refs = useRef<Record<string, HTMLElement | null>>({});
   const stageRef = useRef<HTMLDivElement>(null);
   const selected = hover ?? pinned;
 
-  // drag anywhere on the wafer: sideways spins it, up and down tilts it
+  // grab and turn: the wafer follows the pointer's angle around its center, like spinning a record.
+  // on a tilted wafer, screen y is squashed by cos(tilt), so it is stretched back before taking the angle.
+  const squash = Math.cos(((variant === "blocky" ? tilt + 28 : variant === "realistic" ? tilt : 0) * Math.PI) / 180);
+  const angleAt = (x: number, y: number) => {
+    const b = stageRef.current!.getBoundingClientRect();
+    return (Math.atan2((y - (b.top + b.height / 2)) / squash, x - (b.left + b.width / 2)) * 180) / Math.PI;
+  };
   const onDown = (e: React.PointerEvent) => {
-    drag.current = { x: e.clientX, y: e.clientY, moved: false };
+    drag.current = { x: e.clientX, y: e.clientY, a: angleAt(e.clientX, e.clientY), moved: false };
   };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
-    const dx = e.clientX - d.x;
-    const dy = e.clientY - d.y;
-    if (!d.moved && Math.hypot(dx, dy) < 5) return;
+    if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
     if (!d.moved) {
       d.moved = true;
       setDragging(true);
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     }
-    d.x = e.clientX;
-    d.y = e.clientY;
-    setRot((r) => r + dx * 0.45);
-    setTilt((t) => Math.min(60, Math.max(0, t - dy * 0.3)));
+    const a = angleAt(e.clientX, e.clientY);
+    let delta = a - d.a;
+    if (delta > 180) delta -= 360;
+    if (delta < -180) delta += 360;
+    d.a = a;
+    setRot((r) => r + delta);
   };
   const onUp = () => {
     // a drag that ends on a die shouldn't also select it
@@ -430,7 +436,7 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
               onFocus={() => setHover(p.key)}
               onBlur={() => setHover(null)}
               onClick={() => setPinned((k) => (k === p.key ? null : p.key))}
-              className={`flex h-full w-full items-start gap-3 px-4 py-4 text-left transition-colors ${selected === p.key ? "bg-white" : "hover:bg-white"}`}
+              className={`flex h-full w-full items-start gap-3 px-4 py-4 text-left transition-colors ${selected === p.key ? "bg-card" : "hover:bg-card"}`}
               aria-pressed={pinned === p.key}
             >
               <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center" style={{ background: p.img ? p.color : `${p.color}33`, outline: `2px solid ${p.color}` }}>
