@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Linkedin } from "lucide-react";
+import { Linkedin } from "lucide-react";
 import type { AcademicYear, Member } from "@/src/data/years";
 import { isCurrentYear, membersByGroup } from "@/src/data/years";
 
@@ -88,7 +88,7 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-6 lg:px-8">
         {faculty.map((advisor) => (
           <div key={advisor.name} className="mb-8">
             <h2 className="mb-3 !font-mono text-xs !font-normal tracking-wide text-brown-red">faculty advisor</h2>
@@ -109,36 +109,6 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
         <Group title="founding members" members={founding} />
       </section>
 
-      {year.meetings.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
-          <h2 className="mb-3 !font-mono text-xs !font-normal tracking-wide text-brown-red">{year.label} meetings</h2>
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {year.meetings.map((meeting) => (
-              <li key={meeting.slug}>
-                <Link
-                  href={`/meetings/${meeting.slug}`}
-                  className="group flex items-baseline justify-between gap-3 border border-ink/15 bg-white px-3 py-2 transition-colors hover:border-brown-red/50"
-                >
-                  <span className="font-semibold text-ink transition-colors group-hover:text-brown-red">{meeting.title}</span>
-                  <span className="shrink-0 font-mono text-[11px] text-ink/50">{meeting.date}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 bg-brown-red px-5 py-5 text-white sm:flex-row sm:items-center">
-          <h2 className="text-2xl md:text-3xl">want to join our team?</h2>
-          <Link
-            href="/projects#register"
-            className="inline-flex items-center bg-white px-5 py-2.5 font-semibold text-brown-red transition-colors hover:bg-gold hover:text-ink"
-          >
-            sign up <ArrowRight className="ml-2" size={18} />
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

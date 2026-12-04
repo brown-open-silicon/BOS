@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import NextMeeting from "@/components/NextMeeting";
-import Wafer3D from "@/components/Wafer3D";
+import LayerExplorer from "@/components/LayerExplorer";
+import ProjectWafer from "@/components/ProjectWafer";
+import { LoadingImage } from "@/components/LogoLoader";
 import CourseTree from "@/components/CourseTree";
 import Sponsors from "@/components/Sponsors";
 
@@ -57,13 +58,6 @@ const steps = [
   },
 ];
 
-const projectDies = [
-  { die: "die a · tapeout-ready", title: "8-bit sar adc", detail: "hungry chippos, chipathon 2026" },
-  { die: "die b · flagship", title: "ternary ai accelerator", detail: "weights of -1, 0, +1 on sky130 · 3 years" },
-  { die: "die c · 1 year", title: "pvt sensor", detail: "ring oscillators and temperature sensing" },
-  { die: "die d · 1 year", title: "custom sram", detail: "on-chip memory for the accelerator" },
-];
-
 export default function Home() {
   return (
     <div className="pt-16">
@@ -78,33 +72,17 @@ export default function Home() {
             brown open silicon (bos) is a student club that builds chips with free, open-source tools · last summer six of us took an 8-bit sar adc from a blank schematic to an lvs/drc-ready layout for the fab, coming in early 2027
           </p>
           <div className="mb-8 flex flex-wrap gap-3">
-            <Link href="/projects#register" className="inline-flex items-center bg-brown-red px-6 py-3.5 font-semibold text-white transition-colors hover:bg-bear">
-              join bos <ArrowRight className="ml-2" size={18} />
+            <Link href="#process" className="inline-flex items-center bg-brown-red px-6 py-3.5 font-semibold text-white transition-colors hover:bg-bear">
+              see how we build one <ArrowRight className="ml-2" size={18} />
             </Link>
-            <Link href="#process" className="inline-flex items-center border border-ink px-6 py-3.5 font-semibold transition-colors hover:bg-ink hover:text-paper">
-              see how we build one
+            <Link href="/projects" className="inline-flex items-center border border-ink px-6 py-3.5 font-semibold transition-colors hover:bg-ink hover:text-paper">
+              our projects
             </Link>
           </div>
           <NextMeeting />
         </div>
 
-        <figure className="border border-ink bg-white">
-          <div className="flex items-center justify-between gap-4 border-b border-ink px-3 py-2 font-mono text-[11px] text-ink/70">
-            <span>adc_top.gds</span>
-            <span className="hidden sm:inline">gf180mcuD · 514.25 × 549.70 µm</span>
-          </div>
-          <Image
-            src="/images/hc/adc_chip_top_layout_annotated.png"
-            alt="annotated layout of the hungry chippos 8-bit sar adc: cap-dac, strongarm comparator and sar logic"
-            width={1600}
-            height={1600}
-            priority
-            className="h-auto w-full"
-          />
-          <figcaption className="border-t border-ink px-3 py-2 text-sm text-ink/75">
-            <span className="font-mono text-[11px] text-brown-red">fig 1</span> hungry chippos, our 8-bit sar adc for the ieee sscs chipathon · every box is a student-designed block
-          </figcaption>
-        </figure>
+        <LayerExplorer />
       </section>
 
       <Sponsors />
@@ -129,7 +107,7 @@ export default function Home() {
           {steps.map((s) => (
             <li key={s.n} className="flex flex-col border-b border-r border-ink bg-white">
               <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/15 p-3">
-                <Image src={s.src} alt={s.alt} width={s.w} height={s.h} className="max-h-full w-auto object-contain" />
+                <LoadingImage src={s.src} alt={s.alt} width={s.w} height={s.h} loaderSize={40} wrapperClassName="flex h-full w-full items-center justify-center" className="max-h-full w-auto object-contain" />
               </div>
               <div className="p-4">
                 <div className="mb-1 flex items-baseline justify-between gap-4 font-mono text-[11px]">
@@ -144,46 +122,12 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* the wafer */}
+      {/* the wafer: our four project dies */}
       <section className="border-y border-ink bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <h2 className="mb-6 text-5xl leading-none sm:text-6xl">
-              one wafer, hundreds of dies · <em className="text-brown-red">claim one</em>
-            </h2>
-            <p className="mb-8 max-w-md text-lg leading-relaxed text-ink/80">
-              four dies are ours, the rest are open · bring an idea or join a team
-            </p>
-            <Link href="/projects#register" className="inline-flex items-center bg-ink px-6 py-3.5 font-semibold text-paper transition-colors hover:bg-brown-red">
-              claim a die <ArrowRight className="ml-2" size={18} />
-            </Link>
-          </div>
-
-          <figure className="flex flex-col items-center gap-4">
-            <div className="flex h-[336px] w-full items-center justify-center overflow-x-clip sm:h-[480px]">
-              <div className="shrink-0 scale-[0.7] sm:scale-100">
-                <Wafer3D />
-              </div>
-            </div>
-            <figcaption className="flex flex-wrap justify-center gap-5 font-mono text-xs">
-              <span className="flex items-center gap-2"><span className="h-3 w-3 bg-brown-red" />bos project dies</span>
-              <span className="flex items-center gap-2"><span className="h-3 w-3 bg-slate" />open: your idea here</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div className="grid grid-cols-1 border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
-          {projectDies.map((d, i) => (
-            <Link
-              key={d.die}
-              href="/projects"
-              className={`border-ink px-6 py-6 transition-colors hover:bg-paper sm:px-8 ${i < projectDies.length - 1 ? "border-b lg:border-b-0 lg:border-r" : ""} ${i % 2 === 0 ? "sm:border-r" : ""} ${i >= 2 ? "sm:border-b-0" : ""}`}
-            >
-              <div className="font-mono text-xs text-brown-red">{d.die}</div>
-              <div className="mt-1.5 font-serif text-2xl font-semibold">{d.title}</div>
-              <div className="mt-1 text-ink/75">{d.detail}</div>
-            </Link>
-          ))}
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <h2 className="mb-2 text-4xl leading-none sm:text-5xl">our dies</h2>
+          <p className="mb-4 text-lg text-ink/75">four projects on one wafer · pick one to find it</p>
+          <ProjectWafer variant="realistic" />
         </div>
       </section>
 
@@ -198,18 +142,6 @@ export default function Home() {
         <CourseTree />
       </section>
 
-      {/* cta */}
-      <section className="bg-brown-red text-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center lg:px-8">
-          <div>
-            <h2 className="mb-2 text-4xl sm:text-5xl">no experience required</h2>
-            <p className="text-lg text-white/85">come to a general meeting, sundays 4–5pm in erc 125, or sign up and we&apos;ll reach out</p>
-          </div>
-          <Link href="/projects#register" className="inline-flex items-center bg-white px-7 py-4 font-semibold text-brown-red transition-colors hover:bg-gold hover:text-ink">
-            sign up <ArrowRight className="ml-2" size={20} />
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

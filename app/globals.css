@@ -31,8 +31,39 @@
   to { transform: rotateX(62deg) rotateZ(360deg); }
 }
 
+/* loading: the logo breathes */
+@keyframes bos-breathe {
+  0%, 100% { transform: scale(0.82); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.bos-breathe { animation: bos-breathe 1.3s ease-in-out infinite; }
+
+/* projects hero: blocks drifting up */
+@keyframes bos-rise {
+  from { transform: translateY(0); opacity: 0; }
+  12% { opacity: var(--o, 0.5); }
+  85% { opacity: var(--o, 0.5); }
+  to { transform: translateY(calc(-1 * var(--rise, 320px))); opacity: 0; }
+}
+.bos-rise { animation: bos-rise var(--d, 9s) linear var(--delay, 0s) infinite; }
+
+/* wafer: the realistic one drifts a little */
+@keyframes bos-float {
+  0%, 100% { transform: rotateX(30deg) rotateZ(-5deg) translateY(0); }
+  50% { transform: rotateX(24deg) rotateZ(5deg) translateY(-6px); }
+}
+.bos-float { animation: bos-float 14s ease-in-out infinite; }
+
+/* wafer: a selected die pulses */
+@keyframes bos-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.bos-ping { animation: bos-ping 1.4s ease-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .bos-spin { animation: none !important; }
+  .bos-spin, .bos-rise, .bos-ping, .bos-float { animation: none !important; }
+  .bos-breathe { animation-duration: 3s; }
 }
 
 /* 2025-2026 look, served under /classic */

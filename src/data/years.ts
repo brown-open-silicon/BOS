@@ -30,10 +30,12 @@ export type Member = {
 };
 
 export type Meeting = {
+  /** a few words on what we covered */
   title: string;
   date: string;
   description: string;
-  pdf: string;
+  /** slides in /public/meetings; meetings without one are listed but not linked */
+  pdf?: string;
   slug: string;
 };
 
@@ -134,70 +136,69 @@ const OFFICERS_2026_2027: Member[] = [
   },
 ];
 
+// all general meetings, so each title is a few words on what we covered.
+// public slides leave out the last slide (slack and attendance codes).
 const MEETINGS_2026_2027: Meeting[] = [
   {
-    title: "first general body meeting",
+    title: "meet the team, the chip industry, how a chip gets made",
     date: "october 18, 2026",
-    description: "meet the team, how a chip gets made, and this year's projects",
+    description: "meet the team, the chip industry, brown's chip courses and the design process, then this year's teams",
     pdf: "/meetings/BOS General Meeting October 18, 2026.pdf",
     slug: "bos-general-meeting-oct-18-2026",
   },
   {
-    title: "general meeting",
+    title: "cadence partnership, monitor chip, accelerator spec",
     date: "october 25, 2026",
     description: "cadence partnership, the on-chip monitor, the accelerator spec, and code-a-chip",
-    pdf: "/meetings/BOS General Meeting October 25, 2026.pdf",
     slug: "bos-general-meeting-oct-25-2026",
   },
   {
-    title: "general meeting",
+    title: "pick a team: pvt, sram, compute, software",
     date: "november 8, 2026",
     description: "pick a team: pvt sensors, sram, compute core, or software and model",
-    pdf: "/meetings/BOS General Meeting November 8, 2026.pdf",
     slug: "bos-general-meeting-nov-8-2026",
   },
   {
-    title: "general meeting",
+    title: "teams form up, website on github",
     date: "november 15, 2026",
     description: "teams form up, website on github, and ucs registration",
-    pdf: "/meetings/BOS General Meeting November 15, 2026.pdf",
     slug: "bos-general-meeting-nov-15-2026",
   },
 ];
 
 const MEETINGS_2025_2026: Meeting[] = [
   {
-    title: "bos info session",
+    title: "info session: bloc, courses, opportunities",
     date: "december 13, 2025",
-    description: "information session introducing bos and chip design opportunities",
+    description: "what bos is, the bloc framework, brown's chip courses, and workshops, research and travel grants",
     pdf: "/meetings/BOS Dec 13, 2025 Info Session.pdf",
     slug: "bos-info-session-dec-13-2025",
   },
   {
-    title: "bos kickoff meeting",
+    title: "kickoff: club structure, design flows",
     date: "february 7, 2026",
-    description: "kickoff meeting for the semester's activities and projects",
+    description: "welcome back, how the club runs, the digital and custom design flows, and entry-level projects",
     pdf: "/meetings/BOS February 7th, 2026 Kickoff Meeting.pdf",
     slug: "bos-kickoff-meeting-feb-7-2026",
   },
   {
-    title: "bos meeting",
+    title: "spring plan, code-a-chip, chipathon",
     date: "february 27, 2026",
-    description: "regular bos meeting with project updates and discussions",
+    description: "the spring schedule, ieee code-a-chip, the chipathon, and project ideas",
     pdf: "/meetings/BOS February 27th, 2026 Meeting.pdf",
     slug: "bos-meeting-feb-27-2026",
   },
   {
-    title: "bos meeting",
+    title: "manufacturing, transistor sizing, drc and lvs",
     date: "march 6, 2026",
-    description: "regular bos meeting with project updates and discussions",
+    description: "how chips are made, transistor sizing, stick diagrams, and reading drc and lvs",
     pdf: "/meetings/BOS February March 6th, 2026.pdf",
     slug: "bos-meeting-mar-6-2026",
   },
   {
-    title: "brown open silicon meeting",
+    title: "digital design and verilog",
     date: "march 14, 2026",
-    description: "brown open silicon meeting covering open-source chip design",
+    description: "from logic gates to silicon: verilog basics, hdlbits, and reverse engineering",
     pdf: "/meetings/Brown Open Silicon March 14, 2026.pdf",
     slug: "brown-open-silicon-mar-14-2026",
   },

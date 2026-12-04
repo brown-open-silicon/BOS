@@ -26,9 +26,9 @@ const SPONSORS: Sponsor[] = [
 export default function Sponsors() {
   return (
     <section className="border-y border-ink bg-white" aria-label="sponsors">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:gap-10 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-3 px-4 py-5 sm:flex-row sm:gap-12 sm:px-6 lg:px-8">
         <p className="shrink-0 font-mono text-xs text-ink/60">sponsored by</p>
-        <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
+        <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
           {SPONSORS.map((s) => (
             <li key={s.name}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className="block opacity-80 transition-opacity hover:opacity-100" aria-label={s.name}>

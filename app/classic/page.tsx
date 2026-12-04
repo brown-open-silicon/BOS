@@ -111,12 +111,6 @@ export default function Home() {
               <div className="flex flex-wrap gap-4 pt-4">
                 <Link
                   href="/classic/projects"
-                  className="inline-flex items-center px-6 py-3 bg-brown-red hover:bg-brown-red/90 text-white font-semibold rounded transition-all"
-                >
-                  join us <ArrowRight className="ml-2" size={20} />
-                </Link>
-                <Link
-                  href="/classic/projects"
                   className="inline-flex items-center px-6 py-3 border-2 border-white/30 hover:border-brown-red text-white font-semibold rounded transition-all"
                 >
                   view projects

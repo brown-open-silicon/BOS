@@ -37,11 +37,6 @@ export default function Footer() {
                   projects
                 </Link>
               </li>
-              <li>
-                <Link href="/classic/projects" className="text-white/70 hover:text-brown-red transition-colors">
-                  join us
-                </Link>
-              </li>
             </ul>
           </div>
 

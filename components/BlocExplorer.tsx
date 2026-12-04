@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Popup from "./Popup";
+import { LogoLoader } from "./LogoLoader";
+import type { CubeHit } from "./BlocCube";
 import { PILLARS, pillarByKey, type PillarKey } from "./bloc-data";
 
-const BlocCube = dynamic(() => import("./BlocCube"), {
-  ssr: false,
-  loading: () => <div className="flex h-full items-center justify-center font-mono text-xs text-ink/50">loading the cube…</div>,
-});
+const BlocCube = dynamic(() => import("./BlocCube"), { ssr: false });
+const BROWN_ENGINEERING = "https://engineering.brown.edu";
 
 function LetterTile({ letter, color, size = 40 }: { letter: string; color: string; size?: number }) {
   return (
@@ -24,7 +24,13 @@ function LetterTile({ letter, color, size = 40 }: { letter: string; color: strin
 
 export default function BlocExplorer() {
   const [selected, setSelected] = useState<PillarKey | null>(null);
-  const [hovered, setHovered] = useState<PillarKey | null>(null);
+  const [hovered, setHovered] = useState<CubeHit | null>(null);
+  const [cubeReady, setCubeReady] = useState(false);
+  const onCubeLoaded = useCallback(() => setCubeReady(true), []);
+  const onCubeSelect = useCallback((k: CubeHit) => {
+    if (k === "bear") window.open(BROWN_ENGINEERING, "_blank", "noopener,noreferrer");
+    else setSelected(k);
+  }, []);
   // the 3d cube only loads on wider screens; phones get the four cards
   const [desktop, setDesktop] = useState(false);
 
@@ -95,9 +101,12 @@ export default function BlocExplorer() {
 
         {desktop && (
           <div className="relative h-[460px] border border-ink bg-white lg:h-[520px]">
-            <BlocCube hovered={hovered} onHover={setHovered} onSelect={setSelected} paused={!!selected} />
+            {!cubeReady && <LogoLoader size={72} />}
+            <div className={`h-full w-full transition-opacity duration-500 ${cubeReady ? "opacity-100" : "opacity-0"}`}>
+              <BlocCube hovered={hovered} onHover={setHovered} onSelect={onCubeSelect} onLoaded={onCubeLoaded} paused={!!selected} />
+            </div>
             <p className="pointer-events-none absolute bottom-2 left-3 font-mono text-[11px] text-ink/50">
-              {hovered ? `click: ${hovered}` : "drag to spin · click a face"}
+              {hovered === "bear" ? "click: brown engineering ↗" : hovered ? `click: ${hovered}` : "drag to spin · click a face · the bear is underneath"}
             </p>
           </div>
         )}
