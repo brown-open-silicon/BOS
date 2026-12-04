@@ -22,7 +22,8 @@ export const WAFER_PROJECTS: Project[] = [
   { key: "adc", name: "8-bit sar adc", tag: "tapeout-ready · gf180", color: "#C00404", img: "/images/dies/adc.webp", r: 3, c: 1, span: 2 },
   { key: "npu", name: "ternary ai accelerator", tag: "flagship · sky130", color: "#E0A100", img: "/images/dies/npu.webp", r: 2, c: 5, span: 2 },
   { key: "pvt", name: "pvt sensor", tag: "in design · no layout yet", color: "#2766EB", r: 6, c: 3, span: 1 },
-  { key: "sram", name: "custom sram", tag: "in design · no layout yet", color: "#F07C1A", r: 6, c: 6, span: 1 },
+  // the stock sky130 1 kb macro stands in until the team's own sram has a layout
+  { key: "sram", name: "sky130 sram", tag: "stock 1 kb macro · ours replaces it", color: "#F07C1A", img: "/images/dies/sram.webp", r: 6, c: 6, span: 1 },
 ];
 
 const N = 10; // dies across
@@ -51,6 +52,9 @@ const box = (r: number, c: number, span = 1, pad = 0.12) => ({
 
 type DieProps = {
   selected: string | null;
+  /** spin and tilt from dragging, in degrees */
+  rot: number;
+  tilt: number;
   setHover: (k: string | null) => void;
   setPinned: (k: string) => void;
   refs: React.MutableRefObject<Record<string, HTMLElement | null>>;
@@ -61,6 +65,17 @@ function XMark({ color, stroke = 10 }: { color: string; stroke?: number }) {
     <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
       <path d="M18 18 L82 82 M82 18 L18 82" stroke={color} strokeWidth={stroke} strokeLinecap="square" />
     </svg>
+  );
+}
+
+/** the selection ring, drawn on the die itself */
+function SelectRing({ on, color }: { on: boolean; color: string }) {
+  if (!on) return null;
+  return (
+    <>
+      <span className="pointer-events-none absolute -inset-[3px]" style={{ boxShadow: `0 0 0 3px ${color}` }} />
+      <span className="bos-ping pointer-events-none absolute -inset-[3px]" style={{ boxShadow: `0 0 0 3px ${color}` }} />
+    </>
   );
 }
 
@@ -90,12 +105,12 @@ function projectHandlers(p: Project, { setHover, setPinned, refs }: DieProps) {
   };
 }
 
-/* ---------- 1. realistic: polished silicon, tilted, drifting ---------- */
+/* ---------- 1. realistic: polished silicon, tilted ---------- */
 function Realistic(props: DieProps) {
-  const { selected } = props;
+  const { selected, rot, tilt } = props;
   return (
     <div className="absolute inset-0" style={{ perspective: 1600 }}>
-      <div className="bos-float absolute inset-[4%]" style={{ transformStyle: "preserve-3d" }}>
+      <div className="absolute inset-[4%]" style={{ transformStyle: "preserve-3d", transform: `rotateX(${tilt}deg) rotateZ(${rot}deg)` }}>
         <div className="absolute inset-[6%] rounded-full bg-black/30 blur-2xl" style={{ transform: "translateZ(-40px)" }} />
         {[0, 1, 2, 3, 4, 5, 6].map((z) => (
           <div key={z} className="absolute inset-0 rounded-full bg-[#7f868f]" style={{ transform: `translateZ(${z}px)` }} />
@@ -120,6 +135,7 @@ function Realistic(props: DieProps) {
           {WAFER_PROJECTS.map((p) => (
             <button key={p.key} type="button" className="absolute" style={box(p.r, p.c, p.span, 0.08)} {...projectHandlers(p, props)}>
               <ProjectFace p={p} dim={!!selected && selected !== p.key} />
+              <SelectRing on={selected === p.key} color={p.color} />
             </button>
           ))}
           {/* thin-film shimmer */}
@@ -136,9 +152,9 @@ function Realistic(props: DieProps) {
 
 /* ---------- 2. abstract: dots, rings, flat ---------- */
 function Abstract(props: DieProps) {
-  const { selected } = props;
+  const { selected, rot } = props;
   return (
-    <div className="absolute inset-[4%]">
+    <div className="absolute inset-[4%]" style={{ transform: `rotate(${rot}deg)` }}>
       <div className="absolute inset-0 rounded-full border border-ink/30" />
       <div className="bos-spin absolute inset-[3%] animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-ink/20" />
       <div className="absolute inset-[18%] rounded-full border border-ink/10" />
@@ -157,6 +173,7 @@ function Abstract(props: DieProps) {
               <XMark color={p.color} stroke={8} />
             )}
           </span>
+          <SelectRing on={selected === p.key} color={p.color} />
         </button>
       ))}
     </div>
@@ -181,10 +198,10 @@ function Block({ r, c, span = 1, h, top, side, children }: { r: number; c: numbe
 }
 
 function Blocky(props: DieProps) {
-  const { selected } = props;
+  const { selected, rot, tilt } = props;
   return (
     <div className="absolute inset-0" style={{ perspective: 2200 }}>
-      <div className="absolute inset-[5%]" style={{ transformStyle: "preserve-3d", transform: "rotateX(58deg) rotateZ(-38deg)" }}>
+      <div className="absolute inset-[5%]" style={{ transformStyle: "preserve-3d", transform: `rotateX(${tilt + 28}deg) rotateZ(${rot - 38}deg)` }}>
         {[0, 2, 4, 6, 8].map((z) => (
           <div key={z} className="absolute inset-0 rounded-full bg-[#4E3629]" style={{ transform: `translateZ(${z - 10}px)` }} />
         ))}
@@ -216,7 +233,7 @@ function Blocky(props: DieProps) {
 
 /* ---------- 4. pixelated: a 64 px wafer, scaled up ---------- */
 function Pixelated(props: DieProps) {
-  const { selected } = props;
+  const { selected, rot } = props;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [imgs, setImgs] = useState<Record<string, HTMLImageElement>>({});
   const [blink, setBlink] = useState(false);
@@ -282,10 +299,12 @@ function Pixelated(props: DieProps) {
   }, [imgs, selected, blink]);
 
   return (
-    <div className="absolute inset-[4%]">
+    <div className="absolute inset-[4%]" style={{ transform: `rotate(${rot}deg)` }}>
       <canvas ref={canvasRef} width={64} height={64} className="h-full w-full" style={{ imageRendering: "pixelated" }} />
       {WAFER_PROJECTS.map((p) => (
-        <button key={p.key} type="button" className="absolute" style={box(p.r, p.c, p.span, 0)} {...projectHandlers(p, props)} />
+        <button key={p.key} type="button" className="absolute" style={box(p.r, p.c, p.span, 0)} {...projectHandlers(p, props)}>
+          <SelectRing on={selected === p.key} color={p.color} />
+        </button>
       ))}
     </div>
   );
@@ -299,9 +318,44 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
   const [pinned, setPinned] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [mark, setMark] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const [rot, setRot] = useState(-8);
+  const [tilt, setTilt] = useState(30);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const refs = useRef<Record<string, HTMLElement | null>>({});
   const stageRef = useRef<HTMLDivElement>(null);
   const selected = hover ?? pinned;
+
+  // drag anywhere on the wafer: sideways spins it, up and down tilts it
+  const onDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, y: e.clientY, moved: false };
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 5) return;
+    if (!d.moved) {
+      d.moved = true;
+      setDragging(true);
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    }
+    d.x = e.clientX;
+    d.y = e.clientY;
+    setRot((r) => r + dx * 0.45);
+    setTilt((t) => Math.min(60, Math.max(0, t - dy * 0.3)));
+  };
+  const onUp = () => {
+    // a drag that ends on a die shouldn't also select it
+    if (drag.current?.moved) setTimeout(() => (drag.current = null), 0);
+    else drag.current = null;
+    setDragging(false);
+  };
+  const pin = (k: string) => {
+    if (drag.current?.moved) return;
+    setPinned((p) => (p === k ? null : k));
+  };
   const Variant = VARIANTS[variant];
 
   useEffect(() => {
@@ -315,7 +369,7 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
     }
   }, []);
 
-  // follow the selected die, even while the wafer drifts
+  // keep the label over the selected die while the wafer turns
   useLayoutEffect(() => {
     if (!selected) {
       setMark(null);
@@ -340,18 +394,21 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
 
   return (
     <div>
-      <div ref={stageRef} className="relative mx-auto aspect-square w-full max-w-[540px]">
+      <div
+        ref={stageRef}
+        className={`relative mx-auto aspect-square w-full max-w-[540px] touch-none select-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+      >
         {!ready && <LogoLoader size={64} />}
         <div className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <Variant selected={selected} setHover={setHover} setPinned={(k) => setPinned((p) => (p === k ? null : k))} refs={refs} />
+          <Variant selected={selected} rot={rot} tilt={tilt} setHover={setHover} setPinned={pin} refs={refs} />
         </div>
 
         {sel && mark && (
           <div className="pointer-events-none absolute inset-0">
-            <span className="absolute" style={{ left: mark.x, top: mark.y, width: mark.w, height: mark.h }}>
-              <span className="bos-ping absolute inset-0 border-2" style={{ borderColor: sel.color }} />
-              <span className="absolute inset-0 border-2" style={{ borderColor: sel.color }} />
-            </span>
             <span className="absolute w-px" style={{ left: mark.x + mark.w / 2, top: Math.max(8, mark.y - 46), height: Math.min(46, mark.y - 8), background: sel.color }} />
             <span
               className="absolute -translate-x-1/2 whitespace-nowrap px-2 py-1 font-mono text-[11px] text-white"

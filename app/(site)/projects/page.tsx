@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { academicYears } from "@/src/data/years";
 import { LoadingImage } from "@/components/LogoLoader";
-import RisingBlocks from "@/components/RisingBlocks";
+import WaferHero from "@/components/WaferHero";
 
 export const metadata: Metadata = {
   title: "projects | brown open silicon",
@@ -137,12 +137,9 @@ function Heading({ children, note }: { children: React.ReactNode; note?: string 
 export default function ProjectsPage() {
   return (
     <div className="pt-16">
-      <section className="relative overflow-hidden border-b border-ink">
-        <RisingBlocks />
-        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-          <h1 className="text-5xl leading-none md:text-6xl">projects</h1>
-        </div>
-      </section>
+      <WaferHero>
+        <h1 className="text-5xl leading-none [text-shadow:0_0_18px_#F3EEE6,0_0_36px_#F3EEE6,0_0_6px_#F3EEE6] md:text-7xl">projects</h1>
+      </WaferHero>
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
         <section>
@@ -154,40 +151,40 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        <section>
-          <Heading>finished</Heading>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <section>
+            <Heading>finished</Heading>
             {completedProjects.map((p) => (
               <ProjectCard key={p.title} p={p} />
             ))}
-          </div>
-        </section>
+          </section>
 
-        <section>
-          <Heading note="2025-2026">last year</Heading>
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-5">
-            {lastYear.map((p) => (
-              <li key={p.title} className="border border-ink/20 bg-white">
-                <LoadingImage
-                  src={p.image}
-                  alt={p.title}
-                  width={800}
-                  height={600}
-                  loaderSize={32}
-                  wrapperClassName="aspect-[4/3] overflow-hidden border-b border-ink/10 p-2"
-                  className="h-full w-full object-contain"
-                />
-                <div className="p-3">
-                  <p className="font-mono text-[10px] text-brown-red">
-                    {p.level} · {p.category}
-                  </p>
-                  <h3 className="font-sans text-base font-bold leading-tight">{p.title}</h3>
-                  <p className="text-xs text-ink/65">{p.description}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section className="lg:col-span-2">
+            <Heading note="2025-2026">last year</Heading>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {lastYear.map((p) => (
+                <li key={p.title} className="border border-ink/20 bg-white">
+                  <LoadingImage
+                    src={p.image}
+                    alt={p.title}
+                    width={800}
+                    height={600}
+                    loaderSize={32}
+                    wrapperClassName="aspect-[4/3] overflow-hidden border-b border-ink/10 p-2"
+                    className="h-full w-full object-contain"
+                  />
+                  <div className="p-3">
+                    <p className="font-mono text-[10px] text-brown-red">
+                      {p.level} · {p.category}
+                    </p>
+                    <h3 className="font-sans text-base font-bold leading-tight">{p.title}</h3>
+                    <p className="text-xs text-ink/65">{p.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
 
         <section id="meetings" className="scroll-mt-20">
           <Heading>meetings</Heading>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import NextMeeting from "@/components/NextMeeting";
 import LayerExplorer from "@/components/LayerExplorer";
+import ScopeTitle from "@/components/ScopeTitle";
 import ProjectWafer from "@/components/ProjectWafer";
 import { LoadingImage } from "@/components/LogoLoader";
 import CourseTree from "@/components/CourseTree";
@@ -65,11 +66,9 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:px-8 lg:pt-20">
         <div>
           <p className="mb-6 font-mono text-xs tracking-wide text-ink/60">brown university · providence, ri</p>
-          <h1 className="mb-6 text-6xl leading-[0.95] sm:text-7xl">
-            we design <em className="text-brown-red">open source</em> chips
-          </h1>
+          <ScopeTitle />
           <p className="mb-8 max-w-lg text-xl leading-relaxed text-ink/80">
-            brown open silicon (bos) is a student club that builds chips with free, open-source tools · last summer six of us took an 8-bit sar adc from a blank schematic to an lvs/drc-ready layout for the fab, coming in early 2027
+            brown open silicon (<span className="normal-case">BOS</span>) is a student club that builds chips with free, open-source tools · last summer six of us took an 8-bit sar adc from a blank schematic to an lvs/drc-ready layout for the fab, coming in early 2027
           </p>
           <div className="mb-8 flex flex-wrap gap-3">
             <Link href="#process" className="inline-flex items-center bg-brown-red px-6 py-3.5 font-semibold text-white transition-colors hover:bg-bear">
@@ -126,7 +125,7 @@ export default function Home() {
       <section className="border-y border-ink bg-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="mb-2 text-4xl leading-none sm:text-5xl">our dies</h2>
-          <p className="mb-4 text-lg text-ink/75">four projects on one wafer · pick one to find it</p>
+          <p className="mb-4 text-lg text-ink/75">four projects on one wafer · pick one to find it, drag to turn it</p>
           <ProjectWafer variant="realistic" />
         </div>
       </section>

@@ -38,21 +38,23 @@
 }
 .bos-breathe { animation: bos-breathe 1.3s ease-in-out infinite; }
 
-/* projects hero: blocks drifting up */
-@keyframes bos-rise {
-  from { transform: translateY(0); opacity: 0; }
-  12% { opacity: var(--o, 0.5); }
-  85% { opacity: var(--o, 0.5); }
-  to { transform: translateY(calc(-1 * var(--rise, 320px))); opacity: 0; }
+/* home title: an oscilloscope trace */
+@keyframes scope-draw {
+  0% { stroke-dashoffset: 900; fill-opacity: 0; }
+  70% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }
-.bos-rise { animation: bos-rise var(--d, 9s) linear var(--delay, 0s) infinite; }
-
-/* wafer: the realistic one drifts a little */
-@keyframes bos-float {
-  0%, 100% { transform: rotateX(30deg) rotateZ(-5deg) translateY(0); }
-  50% { transform: rotateX(24deg) rotateZ(5deg) translateY(-6px); }
+@keyframes scope-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1120px); }
 }
-.bos-float { animation: bos-float 14s ease-in-out infinite; }
+@keyframes scope-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+.scope-trace { stroke-dasharray: 900; stroke-dashoffset: 900; fill-opacity: 0; animation: scope-draw 1.7s ease-out forwards; }
+.scope-scroll { animation: scope-scroll 9s linear infinite; }
+.scope-blink { animation: scope-blink 1.2s steps(1) infinite; }
 
 /* wafer: a selected die pulses */
 @keyframes bos-ping {
@@ -62,7 +64,8 @@
 .bos-ping { animation: bos-ping 1.4s ease-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bos-spin, .bos-rise, .bos-ping, .bos-float { animation: none !important; }
+  .bos-spin, .bos-ping, .scope-scroll, .scope-blink { animation: none !important; }
+  .scope-trace { animation: none !important; stroke-dashoffset: 0; fill-opacity: 1; }
   .bos-breathe { animation-duration: 3s; }
 }
 
