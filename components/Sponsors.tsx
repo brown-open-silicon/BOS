@@ -3,13 +3,23 @@ import Image from "next/image";
 type Sponsor = {
   name: string;
   href: string;
-  /** official logo in /public/images/sponsors; until one is added the name is set as a wordmark */
-  logo?: { src: string; w: number; h: number };
+  /** official logo in /public/images/sponsors; without one the name is set as a wordmark */
+  logo?: { src: string; w: number; h: number; className: string };
 };
 
 const SPONSORS: Sponsor[] = [
-  { name: "brown university school of engineering", href: "https://engineering.brown.edu" },
-  { name: "cadence design systems", href: "https://www.cadence.com" },
+  {
+    name: "brown university school of engineering",
+    href: "https://engineering.brown.edu",
+    // from engineering.brown.edu's own header logo
+    logo: { src: "/images/sponsors/brown-engineering.svg", w: 288, h: 123, className: "h-12" },
+  },
+  {
+    name: "cadence design systems",
+    href: "https://www.cadence.com",
+    // wikimedia commons copy of the cadence wordmark; cadence.com blocks direct downloads
+    logo: { src: "/images/sponsors/cadence.svg", w: 400, h: 82, className: "h-7" },
+  },
 ];
 
 /** "sponsored by" strip, placed right under the hero */
@@ -23,7 +33,7 @@ export default function Sponsors() {
             <li key={s.name}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className="block opacity-80 transition-opacity hover:opacity-100" aria-label={s.name}>
                 {s.logo ? (
-                  <Image src={s.logo.src} alt={s.name} width={s.logo.w} height={s.logo.h} className="h-9 w-auto" />
+                  <Image src={s.logo.src} alt={s.name} width={s.logo.w} height={s.logo.h} unoptimized className={`${s.logo.className} w-auto`} />
                 ) : (
                   <span className="font-serif text-xl font-semibold text-ink">{s.name}</span>
                 )}
