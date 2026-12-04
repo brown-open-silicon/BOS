@@ -5,7 +5,7 @@ import { teamHref } from "@/src/lib/looks";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink bg-white">
+    <footer className="border-t border-ink bg-card">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* About */}
@@ -13,10 +13,7 @@ export default function Footer() {
             <h3 className="font-serif text-xl font-semibold text-ink mb-4">
               brown open silicon
             </h3>
-            <p className="text-ink/70 text-sm">
-              a student-run chip design club at brown university
-            </p>
-            <p className="text-ink/50 text-sm mt-2">
+            <p className="text-ink/50 text-sm">
               sundays 4–5pm · erc 125
             </p>
           </div>
@@ -38,11 +35,6 @@ export default function Footer() {
               <li>
                 <Link href="/projects" className="text-ink/70 hover:text-brown-red transition-colors">
                   projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="text-ink/70 hover:text-brown-red transition-colors">
-                  join us
                 </Link>
               </li>
             </ul>

@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 @layer base {
+  :root {
+    --c-paper: 243 238 230;
+    --c-ink: 42 30 23;
+    --c-bear: 78 54 41;
+    --c-card: 255 255 255;
+    color-scheme: light;
+  }
+  .dark {
+    --c-paper: 22 18 16;
+    --c-ink: 236 228 216;
+    --c-bear: 52 38 30;
+    --c-card: 34 29 26;
+    color-scheme: dark;
+  }
   body {
     @apply bg-paper text-ink antialiased font-sans;
   }
@@ -31,8 +45,30 @@
   to { transform: rotateX(62deg) rotateZ(360deg); }
 }
 
+/* loading: the logo breathes */
+@keyframes bos-breathe {
+  0%, 100% { transform: scale(0.82); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.bos-breathe { animation: bos-breathe 1.3s ease-in-out infinite; }
+
+/* home title: an oscilloscope trace */
+@keyframes scope-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+.scope-blink { animation: scope-blink 1.2s steps(1) infinite; }
+
+/* wafer: a selected die pulses */
+@keyframes bos-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.bos-ping { animation: bos-ping 1.4s ease-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .bos-spin { animation: none !important; }
+  .bos-spin, .bos-ping, .scope-blink { animation: none !important; }
+  .bos-breathe { animation-duration: 3s; }
 }
 
 /* 2025-2026 look, served under /classic */

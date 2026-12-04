@@ -43,7 +43,7 @@ export default function NextMeeting() {
   }, []);
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 border border-ink/20 bg-white px-4 py-3 font-mono text-[13px]">
+    <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 border border-ink/20 bg-card px-4 py-3 font-mono text-[13px]">
       <span className="h-2 w-2 bg-brown-red" aria-hidden="true" />
       <span>next general meeting · sunday 4pm · erc 125</span>
       {text && <span className="text-brown-red">{text}</span>}

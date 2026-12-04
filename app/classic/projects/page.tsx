@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Cpu, Brain, Zap, Trophy, Boxes, Sparkles, Calendar, Users, Target, Mail, User, MessageSquare } from "lucide-react";
-import { submitInterestForm } from "@/src/lib/firebase";
 import { academicYears } from "@/src/data/years";
 import { teamHref } from "@/src/lib/looks";
 
@@ -283,71 +282,6 @@ const upcomingGoals = [
 ];
 
 export default function ProjectsPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    year: "",
-    interests: "",
-    message: ""
-  });
-
-  const [showModal, setShowModal] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Process interests: split by comma and trim
-    const interestsArray = formData.interests
-      ? formData.interests.split(',').map(i => i.trim()).filter(i => i)
-      : [];
-    
-    // Map year to full description
-    const yearMapping: Record<string, string> = {
-      freshman: "1st year undergraduate",
-      sophomore: "2nd year undergraduate", 
-      junior: "3rd year undergraduate",
-      senior: "4th year undergraduate",
-      graduate: "graduate student"
-    };
-    
-    const submissionData = {
-      name: formData.name,
-      email: formData.email,
-      year: yearMapping[formData.year] || formData.year,
-      interests: interestsArray,
-      message: formData.message,
-      source: "projects_page_form"
-    };
-    
-    try {
-      const result = await submitInterestForm(submissionData);
-      if (result.success) {
-        setShowModal(true);
-        // Reset form
-        setFormData({
-          name: "",
-          email: "",
-          year: "",
-          interests: "",
-          message: ""
-        });
-      } else {
-        alert("there was an error submitting your form. please try again.");
-        console.error("Submission error:", result.error);
-      }
-    } catch (error) {
-      alert("there was an error submitting your form. please try again.");
-      console.error("Submission error:", error);
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
   return (
     <div className="pt-16 min-h-screen">
       {/* Hero Section */}
@@ -356,7 +290,7 @@ export default function ProjectsPage() {
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-            projects & <span className="text-brown-red">join us</span>
+            our <span className="text-brown-red">projects</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/70 max-w-3xl mx-auto">
             explore our cutting-edge research and become part of brown's open-source chip design community
@@ -753,185 +687,6 @@ export default function ProjectsPage() {
         </div>
       </section> */}
 
-      {/* Slack */}
-      <section className="py-20 bg-black border-t border-white/10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="border border-white/10 rounded-xl p-8 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm flex flex-col md:flex-row items-center gap-8">
-            <div className="bg-white rounded-lg p-2 flex-shrink-0">
-              <Image
-                src="/images/bos_slack_qr.png"
-                alt="qr code to join the bos slack"
-                width={180}
-                height={174}
-              />
-            </div>
-            <div className="text-center md:text-left">
-              <h2 className="text-3xl font-bold text-white mb-3">
-                join our <span className="text-brown-red">slack</span>
-              </h2>
-              <p className="text-white/70 mb-4">
-                scan the qr code with your phone to join the bos slack for announcements, project chats, and tool help.
-              </p>
-              <p className="text-white/50 text-sm">
-                general meetings: sundays 4-5pm, erc 125
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Registration Form */}
-      <section id="register" className="py-20 grid-bg border-t border-white/10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-white mb-4">
-              register your interest
-            </h2>
-            <p className="text-white/70">
-              fill out the form below and we'll get in touch with you about joining bos
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="border border-white/10 rounded-xl p-8 bg-black/50 backdrop-blur-sm">
-            <div className="space-y-6">
-              {/* Name */}
-              <div>
-                <label htmlFor="name" className="flex items-center space-x-2 text-white font-semibold mb-2">
-                  <User size={18} className="text-brown-red" />
-                  <span>full name *</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/50 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
-                  placeholder="john doe"
-                />
-              </div>
-
-              {/* Email */}
-              <div>
-                <label htmlFor="email" className="flex items-center space-x-2 text-white font-semibold mb-2">
-                  <Mail size={18} className="text-brown-red" />
-                  <span>email address *</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/50 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
-                  placeholder="john.doe@brown.edu"
-                />
-              </div>
-
-              {/* Year */}
-              <div>
-                <label htmlFor="year" className="flex items-center space-x-2 text-white font-semibold mb-2">
-                  <Calendar size={18} className="text-brown-red" />
-                  <span>year *</span>
-                </label>
-                <select
-                  id="year"
-                  name="year"
-                  required
-                  value={formData.year}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
-                >
-                  <option value="" className="bg-black">select your year</option>
-                  <option value="freshman" className="bg-black">freshman</option>
-                  <option value="sophomore" className="bg-black">sophomore</option>
-                  <option value="junior" className="bg-black">junior</option>
-                  <option value="senior" className="bg-black">senior</option>
-                  <option value="graduate" className="bg-black">graduate student</option>
-                </select>
-              </div>
-
-              {/* Interests */}
-              <div>
-                <label htmlFor="interests" className="flex items-center space-x-2 text-white font-semibold mb-2">
-                  <Target size={18} className="text-brown-red" />
-                  <span>areas of interest</span>
-                </label>
-                <input
-                  type="text"
-                  id="interests"
-                  name="interests"
-                  value={formData.interests}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/50 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all"
-                  placeholder="e.g., vlsi, ai for chip design, analog circuits"
-                />
-              </div>
-
-              {/* Message */}
-              <div>
-                <label htmlFor="message" className="flex items-center space-x-2 text-white font-semibold mb-2">
-                  <MessageSquare size={18} className="text-brown-red" />
-                  <span>tell us about yourself</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/50 focus:border-brown-red focus:outline-none focus:ring-2 focus:ring-brown-red/50 transition-all resize-none"
-                  placeholder="why are you interested in bos? any prior experience with chip design?"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full px-6 py-4 bg-brown-red hover:bg-brown-red/90 text-white font-semibold rounded-lg transition-all"
-              >
-                submit registration
-              </button>
-            </div>
-          </form>
-
-          {/* Contact Info */}
-          {/* <div className="mt-12 text-center">
-            <p className="text-white/70 mb-4">
-              Or reach out directly:
-            </p>
-            <a 
-              href="mailto:contact@brownopenchip.org"
-              className="inline-flex items-center space-x-2 text-brown-red hover:text-brown-red/80 transition-colors font-semibold"
-            >
-              <Mail size={20} />
-              <span>contact@brownopenchip.org</span>
-            </a>
-          </div> */}
-        </div>
-      </section>
-
-      {/* Success Modal */}
-      {showModal && (
-        <div 
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50"
-          onClick={() => setShowModal(false)}
-        >
-          <div 
-            className="bg-black border-2 border-white rounded-xl p-8 max-w-md mx-4 text-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h2 className="text-3xl font-bold text-white mb-4">
-              hello!!
-            </h2>
-            <p className="text-white/80 text-lg">
-              thank you for your interest! we'll be in touch soon :D
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

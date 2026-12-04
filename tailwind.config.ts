@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -13,11 +14,13 @@ const config: Config = {
           red: "#C00404",
         },
         // brown's official palette: red, brown, yellow, gray
-        ink: "#2A1E17",
-        bear: "#4E3629",
+        // these flip in dark mode (see globals.css)
+        ink: "rgb(var(--c-ink) / <alpha-value>)",
+        bear: "rgb(var(--c-bear) / <alpha-value>)",
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        card: "rgb(var(--c-card) / <alpha-value>)",
         gold: "#FFC72C",
         slate: "#98A4AE",
-        paper: "#F3EEE6",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],

@@ -55,14 +55,18 @@ export default function MeetingPage() {
       {/* PDF Viewer */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-xl overflow-hidden shadow-2xl">
-            <embed
+          <div className="bg-card rounded-xl overflow-hidden shadow-2xl">
+            {meeting.pdf ? (
+              <embed
               src={meeting.pdf}
               type="application/pdf"
               width="100%"
               height="800px"
               className="w-full"
-            />
+              />
+            ) : (
+              <p className="p-10 text-center opacity-70">slides for this meeting aren&apos;t up yet</p>
+            )}
           </div>
         </div>
       </section>

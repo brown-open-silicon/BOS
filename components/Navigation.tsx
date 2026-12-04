@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import LookToggle from "@/components/LookToggle";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "home" },
@@ -47,6 +48,7 @@ export default function Navigation() {
               activeClassName="bg-ink px-2.5 py-2 text-paper"
               inactiveClassName="px-2.5 py-2 text-ink/70 hover:text-brown-red transition-colors"
             />
+            <ThemeToggle className="ml-2" />
           </div>
 
           {/* Mobile Menu Button */}
@@ -82,6 +84,7 @@ export default function Navigation() {
               inactiveClassName="px-2.5 py-2 text-ink/70"
               onClick={() => setMobileMenuOpen(false)}
             />
+            <ThemeToggle className="mx-3 mt-2" />
           </div>
         )}
       </div>
