@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Linkedin } from "lucide-react";
-import { LoadingImage } from "./LogoLoader";
 import type { AcademicYear, Member } from "@/src/data/years";
 import { isCurrentYear, membersByGroup } from "@/src/data/years";
 
@@ -110,22 +109,6 @@ export default function TeamRoster({ year }: { year: AcademicYear }) {
         <Group title="founding members" members={founding} />
       </section>
 
-      {!archived && (
-        <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
-          <figure className="mx-auto max-w-3xl border border-ink bg-card">
-            <LoadingImage
-              src="/images/meetings/gbm-nov-8-2026.webp"
-              alt="a bos general meeting in erc 125: the pvt sensor team presents its steps while members follow along on laptops"
-              width={1200}
-              height={672}
-              className="h-auto w-full"
-            />
-            <figcaption className="border-t border-ink px-3 py-2 text-sm text-ink/75">
-              <span className="font-mono text-[11px] text-brown-red">general meeting · november 8, 2026</span> the pvt sensor team walks through its plan in erc 125
-            </figcaption>
-          </figure>
-        </section>
-      )}
     </div>
   );
 }

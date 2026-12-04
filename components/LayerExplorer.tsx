@@ -362,12 +362,13 @@ export default function LayerExplorer({ theme = "classic", demo: allowDemo = tru
 
   // closing the inspector folds the stack back up; if the pointer is still over the figure,
   // the next move opens it again (the inspector sits inside the hover zone, so no leave event fires)
+  // on a phone the pancakes stay open after closing a layer, so you can tap the next one
   const closeView = useCallback(() => {
     clearTimeout(enterT.current);
     setOpen(null);
-    setNear(false);
     setHover(null);
-  }, []);
+    if (!touch) setNear(false);
+  }, [touch]);
   const onWrapMove = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || near || open !== null) return;
     clearTimeout(leaveT.current);
@@ -376,11 +377,12 @@ export default function LayerExplorer({ theme = "classic", demo: allowDemo = tru
   };
 
   // geometry: the stack shrinks to half size, tilts, and spreads; centered in the frame
-  const s = 0.5;
-  const gap = w * 0.052; // screen px between plates
+  const narrow = w < 420;
+  const s = narrow ? 0.43 : 0.5; // smaller on phones so the stack clears the layer list
+  const gap = w * (narrow ? 0.045 : 0.052); // screen px between plates
   const tilt = 58;
   const rise = (N - 1) * gap * Math.sin((tilt * Math.PI) / 180);
-  const legendW = 92;
+  const legendW = narrow ? 84 : 92;
   const planeT = exploded
     ? `translate(${-legendW / 2}px, ${rise / 2}px) scale3d(${s}, ${s}, ${s}) rotateX(${tilt}deg) rotateZ(-42deg)`
     : "none";

@@ -87,34 +87,34 @@ export default function Home() {
       <Sponsors />
 
       {/* numbers */}
-      <section className="bg-bear text-paper">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 sm:grid-cols-3 sm:px-6 lg:grid-cols-5 lg:px-8">
+      <section className="bg-[#4E3629] text-[#F3EEE6]">
+        <dl className="mx-auto grid max-w-6xl grid-cols-3 gap-x-3 px-4 py-2 sm:gap-px sm:px-6 sm:py-0 lg:grid-cols-5 lg:px-8">
           {numbers.map((n) => (
-            <div key={n.label} className="py-8 pr-4">
-              <dt className="mb-1 font-mono text-xs text-paper/70">{n.label}</dt>
-              <dd className="font-serif text-4xl font-semibold text-gold">{n.value}</dd>
+            <div key={n.label} className="py-1.5 sm:py-6 sm:pr-4">
+              <dt className="mb-0.5 font-mono text-[10px] leading-tight text-[#F3EEE6]/70 sm:mb-1 sm:text-xs">{n.label}</dt>
+              <dd className="font-serif text-xl font-semibold text-gold sm:text-4xl">{n.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* process */}
-      <section id="process" className="scroll-mt-16 mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="mb-6 text-4xl leading-none sm:text-5xl">4 steps to make it fab ready</h2>
+      <section id="process" className="scroll-mt-16 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <h2 className="mb-4 text-3xl leading-none sm:mb-6 sm:text-5xl">4 steps to make it fab ready</h2>
 
-        <ol className="grid grid-cols-1 border-l border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-2 border-l border-t border-ink lg:grid-cols-4">
           {steps.map((s) => (
             <li key={s.n} className="flex flex-col border-b border-r border-ink bg-card">
-              <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/15 p-3">
+              <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/15 p-1.5 sm:p-3">
                 <LoadingImage src={s.src} alt={s.alt} width={s.w} height={s.h} loaderSize={40} wrapperClassName="flex h-full w-full items-center justify-center" className="max-h-full w-auto object-contain" />
               </div>
-              <div className="p-4">
-                <div className="mb-1 flex items-baseline justify-between gap-4 font-mono text-[11px]">
+              <div className="p-2.5 sm:p-4">
+                <div className="mb-1 flex items-baseline justify-between gap-2 font-mono text-[10px] sm:text-[11px]">
                   <span className="text-brown-red">{s.n}</span>
-                  <span className="text-ink/60">{s.tool}</span>
+                  <span className="truncate text-ink/60">{s.tool}</span>
                 </div>
-                <h3 className="mb-1 font-serif text-xl font-semibold">{s.title}</h3>
-                <p className="text-sm text-ink/75">{s.body}</p>
+                <h3 className="font-serif text-base font-semibold leading-tight sm:mb-1 sm:text-xl">{s.title}</h3>
+                <p className="hidden text-sm text-ink/75 sm:block">{s.body}</p>
               </div>
             </li>
           ))}
@@ -126,15 +126,15 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="mb-2 text-4xl leading-none sm:text-5xl">our dies</h2>
           <p className="mb-4 text-lg text-ink/75">four projects on one wafer · pick one to find it, drag to turn it</p>
-          <ProjectWafer variant="realistic" />
+          <ProjectWafer />
         </div>
       </section>
 
       {/* curriculum as a tree, physics at the root */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-8 max-w-2xl">
-          <h2 className="mb-3 text-5xl leading-none">courses, bottom to top</h2>
-          <p className="text-lg text-ink/75">
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-5 max-w-2xl sm:mb-8">
+          <h2 className="mb-2 text-3xl leading-none sm:mb-3 sm:text-5xl">courses, bottom to top</h2>
+          <p className="text-base text-ink/75 sm:text-lg">
             start at the physics, work up to architecture · engn 2912e ends in a real tapeout
           </p>
         </div>

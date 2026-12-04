@@ -31,8 +31,8 @@ export default function BlocExplorer() {
     if (k === "bear") window.open(BROWN_ENGINEERING, "_blank", "noopener,noreferrer");
     else setSelected(k);
   }, []);
-  // the 3d cube only loads on wider screens; phones get the four cards
-  const [desktop, setDesktop] = useState(false);
+  // where the cube goes: beside the overview on wide screens, under the intro on phones (null until known)
+  const [desktop, setDesktop] = useState<boolean | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -44,6 +44,18 @@ export default function BlocExplorer() {
 
   const pillar = selected ? pillarByKey[selected] : null;
 
+  const cube = (
+    <div className="relative h-[300px] border border-ink bg-card sm:h-[380px] md:h-[460px] lg:h-[520px]">
+      {!cubeReady && <LogoLoader size={72} />}
+      <div className={`h-full w-full transition-opacity duration-500 ${cubeReady ? "opacity-100" : "opacity-0"}`}>
+        <BlocCube hovered={hovered} onHover={setHovered} onSelect={onCubeSelect} onLoaded={onCubeLoaded} paused={!!selected} />
+      </div>
+      <p className="pointer-events-none absolute bottom-2 left-3 font-mono text-[11px] text-ink/50">
+        {hovered === "bear" ? "click: brown engineering ↗" : hovered ? `click: ${hovered}` : desktop ? "drag to spin · click a face · the bear is underneath" : "drag to spin · tap a face"}
+      </p>
+    </div>
+  );
+
   return (
     <section className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_1.1fr]">
@@ -51,10 +63,13 @@ export default function BlocExplorer() {
           <h1 className="mb-2 text-4xl leading-none md:text-6xl">
             the <span className="text-brown-red">bloc</span> framework
           </h1>
-          <p className="mb-6 text-lg text-ink/70">
+          <p className="mb-4 text-lg text-ink/70 md:mb-6">
             our guiding principles: build, learn, open, connect
             <span className="hidden md:inline"> · drag the cube to spin it, click a face to open it</span>
           </p>
+
+          {/* phones: the cube sits between the intro and the four modules */}
+          {desktop === false && <div className="mb-4">{cube}</div>}
 
           {/* the framework overview, one row per pillar; on desktop each row also opens its face */}
           <ul className="hidden border-t border-ink md:block">
@@ -99,17 +114,7 @@ export default function BlocExplorer() {
           </ul>
         </div>
 
-        {desktop && (
-          <div className="relative h-[460px] border border-ink bg-card lg:h-[520px]">
-            {!cubeReady && <LogoLoader size={72} />}
-            <div className={`h-full w-full transition-opacity duration-500 ${cubeReady ? "opacity-100" : "opacity-0"}`}>
-              <BlocCube hovered={hovered} onHover={setHovered} onSelect={onCubeSelect} onLoaded={onCubeLoaded} paused={!!selected} />
-            </div>
-            <p className="pointer-events-none absolute bottom-2 left-3 font-mono text-[11px] text-ink/50">
-              {hovered === "bear" ? "click: brown engineering ↗" : hovered ? `click: ${hovered}` : "drag to spin · click a face · the bear is underneath"}
-            </p>
-          </div>
-        )}
+        {desktop && cube}
       </div>
 
       <Popup

@@ -4,7 +4,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LogoLoader } from "./LogoLoader";
 
-export type WaferVariant = "realistic" | "abstract" | "blocky" | "pixelated";
 
 type Project = {
   key: string;
@@ -150,170 +149,9 @@ function Realistic(props: DieProps) {
   );
 }
 
-/* ---------- 2. abstract: dots, rings, flat ---------- */
-function Abstract(props: DieProps) {
-  const { selected, rot } = props;
-  return (
-    <div className="absolute inset-[4%]" style={{ transform: `rotate(${rot}deg)` }}>
-      <div className="absolute inset-0 rounded-full border border-ink/30" />
-      <div className="bos-spin absolute inset-[3%] animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-ink/20" />
-      <div className="absolute inset-[18%] rounded-full border border-ink/10" />
-      {CELLS.map((d) => (
-        <span key={`${d.r},${d.c}`} className="absolute flex items-center justify-center" style={box(d.r, d.c)}>
-          <span className="block rounded-full bg-ink transition-opacity" style={{ width: "22%", height: "22%", opacity: d.full ? (selected ? 0.12 : 0.28) : 0.1 }} />
-        </span>
-      ))}
-      {WAFER_PROJECTS.map((p) => (
-        <button key={p.key} type="button" className="absolute rounded-[18%] p-[3px] transition-transform hover:scale-105" style={{ ...box(p.r, p.c, p.span, 0.18), background: p.color }} {...projectHandlers(p, props)}>
-          <span className="relative block h-full w-full overflow-hidden rounded-[14%] bg-paper">
-            {p.img ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.img} alt="" className="h-full w-full object-cover" style={{ opacity: selected && selected !== p.key ? 0.4 : 1 }} draggable={false} />
-            ) : (
-              <XMark color={p.color} stroke={8} />
-            )}
-          </span>
-          <SelectRing on={selected === p.key} color={p.color} />
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/* ---------- 3. blocky: isometric die blocks ---------- */
-function Block({ r, c, span = 1, h, top, side, children }: { r: number; c: number; span?: number; h: number; top: string; side: string; children?: React.ReactNode }) {
-  const b = box(r, c, span, 0.14);
-  return (
-    <div className="absolute" style={{ ...b, transformStyle: "preserve-3d" }}>
-      {/* south and east walls */}
-      <span className="absolute left-0 top-full w-full" style={{ height: h, background: side, filter: "brightness(0.8)", transformOrigin: "top", transform: "rotateX(90deg)" }} />
-      <span className="absolute left-full top-0 h-full" style={{ width: h, background: side, filter: "brightness(0.65)", transformOrigin: "left", transform: "rotateY(-90deg)" }} />
-      <span className="absolute left-0 top-0 h-full" style={{ width: h, background: side, filter: "brightness(0.65)", transformOrigin: "left", transform: "rotateY(-90deg)" }} />
-      <span className="absolute left-0 top-0 w-full" style={{ height: h, background: side, filter: "brightness(0.8)", transformOrigin: "top", transform: "rotateX(90deg)" }} />
-      <div className="absolute inset-0 overflow-hidden" style={{ transform: `translateZ(${h}px)`, background: top, transition: "transform 300ms" }}>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function Blocky(props: DieProps) {
-  const { selected, rot, tilt } = props;
-  return (
-    <div className="absolute inset-0" style={{ perspective: 2200 }}>
-      <div className="absolute inset-[5%]" style={{ transformStyle: "preserve-3d", transform: `rotateX(${tilt + 28}deg) rotateZ(${rot - 38}deg)` }}>
-        {[0, 2, 4, 6, 8].map((z) => (
-          <div key={z} className="absolute inset-0 rounded-full bg-[#4E3629]" style={{ transform: `translateZ(${z - 10}px)` }} />
-        ))}
-        <div className="absolute inset-0 rounded-full bg-[#e9e2d6]" style={{ transform: "translateZ(0px)" }} />
-        {CELLS.filter((d) => d.full).map((d) => (
-          <Block key={`${d.r},${d.c}`} r={d.r} c={d.c} h={6} top={selected ? "#cfd4db" : "#b9c0c8"} side="#98A4AE" />
-        ))}
-        {WAFER_PROJECTS.map((p) => {
-          const lift = selected === p.key ? 34 : 16;
-          return (
-            <div key={p.key} className="absolute" style={{ ...box(p.r, p.c, p.span, 0), transformStyle: "preserve-3d" }}>
-              <Block r={0} c={0} span={N} h={lift} top={p.img ? "#0e1014" : `${p.color}55`} side={p.color}>
-                <button type="button" className="absolute inset-0" {...projectHandlers(p, props)}>
-                  {p.img ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.img} alt="" className="h-full w-full object-cover" draggable={false} />
-                  ) : (
-                    <XMark color={p.color} />
-                  )}
-                </button>
-              </Block>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-/* ---------- 4. pixelated: a 64 px wafer, scaled up ---------- */
-function Pixelated(props: DieProps) {
-  const { selected, rot } = props;
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [imgs, setImgs] = useState<Record<string, HTMLImageElement>>({});
-  const [blink, setBlink] = useState(false);
-
-  useEffect(() => {
-    for (const p of WAFER_PROJECTS) {
-      if (!p.img) continue;
-      const im = new Image();
-      im.src = p.img;
-      im.onload = () => setImgs((s) => ({ ...s, [p.key]: im }));
-    }
-    const t = setInterval(() => setBlink((b) => !b), 450);
-    return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    const cv = canvasRef.current;
-    const ctx = cv?.getContext("2d");
-    if (!cv || !ctx) return;
-    const S = 64;
-    const cell = S / N;
-    ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0, 0, S, S);
-    for (let y = 0; y < S; y++)
-      for (let x = 0; x < S; x++) {
-        const d = Math.hypot((x + 0.5) / S - 0.5, (y + 0.5) / S - 0.5);
-        if (d > 0.5) continue;
-        const shade = d > 0.48 ? "#6d747d" : (x + y) % 7 === 0 ? "#c3c9d1" : "#adb4bd";
-        ctx.fillStyle = shade;
-        ctx.fillRect(x, y, 1, 1);
-      }
-    ctx.fillStyle = "#8a919a";
-    for (let i = 1; i < N; i++) {
-      const p = Math.round(i * cell);
-      for (let k = 0; k < S; k++) {
-        if (Math.hypot((p + 0.5) / S - 0.5, (k + 0.5) / S - 0.5) < 0.48) ctx.fillRect(p, k, 1, 1);
-        if (Math.hypot((k + 0.5) / S - 0.5, (p + 0.5) / S - 0.5) < 0.48) ctx.fillRect(k, p, 1, 1);
-      }
-    }
-    for (const pr of WAFER_PROJECTS) {
-      const x = Math.round(pr.c * cell) + 1;
-      const y = Math.round(pr.r * cell) + 1;
-      const w = Math.round(pr.span * cell) - 1;
-      const on = selected === pr.key && blink;
-      ctx.fillStyle = on ? "#ffffff" : pr.color;
-      ctx.fillRect(x - 1, y - 1, w + 1, w + 1);
-      const im = imgs[pr.key];
-      if (im) ctx.drawImage(im, x, y, w - 1, w - 1);
-      else {
-        ctx.fillStyle = "#e4e7ec";
-        ctx.fillRect(x, y, w - 1, w - 1);
-        ctx.fillStyle = `${pr.color}40`;
-        ctx.fillRect(x, y, w - 1, w - 1);
-        ctx.fillStyle = on ? "#ffffff" : pr.color;
-        for (let i = 0; i < w - 1; i++) {
-          ctx.fillRect(x + i, y + i, 1, 1);
-          ctx.fillRect(x + w - 2 - i, y + i, 1, 1);
-        }
-      }
-    }
-    ctx.fillStyle = "#F3EEE6";
-    ctx.fillRect(29, 62, 6, 2);
-  }, [imgs, selected, blink]);
-
-  return (
-    <div className="absolute inset-[4%]" style={{ transform: `rotate(${rot}deg)` }}>
-      <canvas ref={canvasRef} width={64} height={64} className="h-full w-full" style={{ imageRendering: "pixelated" }} />
-      {WAFER_PROJECTS.map((p) => (
-        <button key={p.key} type="button" className="absolute" style={box(p.r, p.c, p.span, 0)} {...projectHandlers(p, props)}>
-          <SelectRing on={selected === p.key} color={p.color} />
-        </button>
-      ))}
-    </div>
-  );
-}
-
-const VARIANTS = { realistic: Realistic, abstract: Abstract, blocky: Blocky, pixelated: Pixelated };
 
 /** the four project dies on one wafer; pick a project below and the wafer points at it */
-export default function ProjectWafer({ variant = "realistic", compact = false }: { variant?: WaferVariant; compact?: boolean }) {
+export default function ProjectWafer() {
   const [hover, setHover] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -328,7 +166,7 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
 
   // grab and turn: the wafer follows the pointer's angle around its center, like spinning a record.
   // on a tilted wafer, screen y is squashed by cos(tilt), so it is stretched back before taking the angle.
-  const squash = Math.cos(((variant === "blocky" ? tilt + 28 : variant === "realistic" ? tilt : 0) * Math.PI) / 180);
+  const squash = Math.cos((tilt * Math.PI) / 180);
   const angleAt = (x: number, y: number) => {
     const b = stageRef.current!.getBoundingClientRect();
     return (Math.atan2((y - (b.top + b.height / 2)) / squash, x - (b.left + b.width / 2)) * 180) / Math.PI;
@@ -362,7 +200,6 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
     if (drag.current?.moved) return;
     setPinned((p) => (p === k ? null : k));
   };
-  const Variant = VARIANTS[variant];
 
   useEffect(() => {
     // wait for the die renders before showing the wafer
@@ -394,7 +231,7 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
     };
     tick();
     return () => cancelAnimationFrame(raf);
-  }, [selected, variant]);
+  }, [selected]);
 
   const sel = WAFER_PROJECTS.find((p) => p.key === selected);
 
@@ -410,7 +247,7 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
       >
         {!ready && <LogoLoader size={64} />}
         <div className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <Variant selected={selected} rot={rot} tilt={tilt} setHover={setHover} setPinned={pin} refs={refs} />
+          <Realistic selected={selected} rot={rot} tilt={tilt} setHover={setHover} setPinned={pin} refs={refs} />
         </div>
 
         {sel && mark && (
@@ -426,7 +263,7 @@ export default function ProjectWafer({ variant = "realistic", compact = false }:
         )}
       </div>
 
-      <ul className={`mt-2 grid grid-cols-2 border-l border-t border-ink ${compact ? "" : "lg:grid-cols-4"}`}>
+      <ul className="mt-2 grid grid-cols-2 border-l border-t border-ink lg:grid-cols-4">
         {WAFER_PROJECTS.map((p) => (
           <li key={p.key} className="border-b border-r border-ink">
             <button

@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${serif.variable} ${sans.variable} ${mono.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`scroll-smooth ${serif.variable} ${sans.variable} ${mono.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         {/* set the saved theme before the first paint, so dark mode doesn't flash light */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("bos-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}` }} />

@@ -176,7 +176,7 @@ export default function ScopeTitle() {
         ctx.stroke(retrace);
         // the beam itself
         if (!reduced) {
-          const hpt = path[Math.floor(heads[c]) % path.length];
+          const hpt = path[((Math.floor(heads[c]) % path.length) + path.length) % path.length];
           if (hpt && !hpt.jump) {
             const g = ctx.createRadialGradient(hpt.x, hpt.y, 0, hpt.x, hpt.y, 9);
             g.addColorStop(0, "rgba(255,255,255,0.95)");
@@ -191,8 +191,12 @@ export default function ScopeTitle() {
       ctx.globalAlpha = 1;
     };
 
+    // a frame's timestamp can be a little earlier than performance.now() at setup (it is when you
+    // navigate back to the page), so time steps are clamped at zero and indices always wrap positive
+    const mod = (i: number, n: number) => ((Math.floor(i) % n) + n) % n;
+
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       const sec = now / 1000;
       const since = (now - t0) / 1000;
@@ -200,10 +204,10 @@ export default function ScopeTitle() {
         if (since < CHANNELS[c].delay) return;
         const from = heads[c];
         // blanked jumps go faster, like a real beam's flyback
-        const here = path[Math.floor(from) % path.length];
+        const here = path[mod(from, path.length)];
         const to = from + SPEED * dt * (here?.jump ? 4 : 1);
-        for (let i = Math.floor(from); i < Math.floor(to); i++) path[i % path.length].lit = sec;
-        heads[c] = to % path.length;
+        for (let i = Math.floor(from); i < Math.floor(to); i++) path[mod(i, path.length)].lit = sec;
+        heads[c] = mod(to, path.length) + (to - Math.floor(to));
       });
       draw(now);
       if (visible) raf = requestAnimationFrame(tick);

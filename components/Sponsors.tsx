@@ -31,9 +31,9 @@ export default function Sponsors() {
         <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
           {SPONSORS.map((s) => (
             <li key={s.name}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" className="block opacity-80 transition-opacity hover:opacity-100" aria-label={s.name}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="block opacity-90 transition-opacity hover:opacity-100 dark:rounded-sm dark:bg-[#F3EEE6] dark:px-3 dark:py-1.5" aria-label={s.name}>
                 {s.logo ? (
-                  <Image src={s.logo.src} alt={s.name} width={s.logo.w} height={s.logo.h} unoptimized className={`${s.logo.className} w-auto dark:brightness-0 dark:invert`} />
+                  <Image src={s.logo.src} alt={s.name} width={s.logo.w} height={s.logo.h} unoptimized className={`${s.logo.className} w-auto`} />
                 ) : (
                   <span className="font-serif text-xl font-semibold text-ink">{s.name}</span>
                 )}

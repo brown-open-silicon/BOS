@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { Canvas, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { PillarKey } from "./bloc-data";
@@ -87,6 +87,18 @@ function Model({
   );
 }
 
+/** back the camera off on narrow screens so the whole cube fits the frame */
+function FitCamera() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const aspect = size.width / size.height;
+    const k = aspect < 1.1 ? 1.1 / aspect : 1;
+    camera.position.set(13 * k, 8 * k, 13 * k);
+    camera.updateProjectionMatrix();
+  }, [camera, size]);
+  return null;
+}
+
 export default function BlocCube({
   hovered,
   onHover,
@@ -121,6 +133,7 @@ export default function BlocCube({
       <directionalLight position={[10, 12, 8]} intensity={2.4} />
       <directionalLight position={[-8, -6, -10]} intensity={1.2} />
       <pointLight position={[0, 10, 0]} intensity={1} />
+      <FitCamera />
       <Suspense fallback={null}>
         <Model hovered={hovered} onHover={onHover} onSelect={onSelect} onLoaded={onLoaded} />
       </Suspense>
