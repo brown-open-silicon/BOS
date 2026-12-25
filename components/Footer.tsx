@@ -13,6 +13,9 @@ export default function Footer() {
             <h3 className="tracking-tight text-xl font-semibold text-ink mb-4">
               brown open silicon
             </h3>
+            <p className="mb-1 text-ink/70 text-sm">
+              a ucs-recognized student group at brown university
+            </p>
             <p className="text-ink/50 text-sm">
               sundays 4–5pm · erc 125
             </p>
